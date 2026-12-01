@@ -25,7 +25,7 @@ test('home carrega sem erros e sem rolagem lateral', async ({ page }) => {
 
 test('todas as seções existem', async ({ page }) => {
   await page.goto('./');
-  for (const id of ['sobre', 'projetos', 'lab', 'trajetoria', 'contratacao', 'contato']) {
+  for (const id of ['sobre', 'projetos', 'lab', 'trajetoria', 'depoimentos', 'contratacao', 'contato']) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
 });
@@ -55,20 +55,20 @@ test('menu do celular abre, trava o conteúdo e fecha', async ({ page }) => {
 
 test('filtro da trajetória esconde e mostra itens', async ({ page }) => {
   await page.goto('./');
-  const dev = page.locator('.filter [data-type="dev"]');
-  await dev.scrollIntoViewIfNeeded();
-  await dev.click();
-  await expect(page.locator('.tl[data-type="dev"]').first()).toBeHidden();
-  await dev.click();
-  await expect(page.locator('.tl[data-type="dev"]').first()).toBeVisible();
+  const dados = page.locator('.filter [data-type="dados"]');
+  await dados.scrollIntoViewIfNeeded();
+  await dados.click();
+  await expect(page.locator('.tl[data-type="dados"]').first()).toBeHidden();
+  await dados.click();
+  await expect(page.locator('.tl[data-type="dados"]').first()).toBeVisible();
 });
 
 test('abre a página de um projeto e volta', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./');
   await page.locator('.proj').first().click();
-  await expect(page).toHaveURL(/projetos\/portal-de-operacoes/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Portal');
+  await expect(page).toHaveURL(/projetos\/gemeo-digital-de-bombas/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Gêmeo');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   await page.getByRole('link', { name: /Todos os projetos/ }).click();

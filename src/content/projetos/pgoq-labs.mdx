@@ -1,0 +1,33 @@
+---
+# Fonte: currículo (public/curriculo-carla-braga.pdf).
+title: "PGOQ\nLabs"
+order: 2
+year: 2026
+role: Dados · auditoria e ETL
+client: CAESB · laboratório de qualidade da água
+period: ~70 dias até a produção
+status: producao
+metric: { value: "~70 dias", label: "até a plataforma entrar em produção" }
+problem: A base legada do LIMS da CAESB tinha 2,79 milhões de linhas e nenhuma chave estrangeira declarada, com dados divididos entre SQL Server, SharePoint e SQLite.
+solution: Conduzi a auditoria técnica e de qualidade de dados da base, mapeando relacionamentos, inconsistências e regras de validação, e consolidei as três fontes em pipelines ETL idempotentes em Python e SQL, com linhagem auditável e governança documentada.
+results:
+  - { value: "2,79 mi", label: "linhas da base legada auditadas" }
+  - { value: "12 painéis", label: "analíticos em produção" }
+  - { value: "53 permissões", label: "no controle de acesso" }
+stack: [Python, SQL, SQL Server, SharePoint, SQLite, FastAPI, Nuxt, Docker]
+links: {}
+---
+
+## Contexto
+
+A PGOQ Labs é a plataforma de Business Intelligence do laboratório de qualidade da água da CAESB. Ela foi sustentada pela auditoria e pela consolidação de dados que conduzi.
+
+## O que fiz
+
+- **Auditoria da base legada do LIMS** (2,79 milhões de linhas, sem chaves estrangeiras declaradas): mapeamento de relacionamentos, inconsistências e regras de validação.
+- **Consolidação de três fontes heterogêneas** (SQL Server, SharePoint e SQLite) em pipelines ETL idempotentes em Python e SQL.
+- **Linhagem auditável e governança documentada** para os dados que alimentam a plataforma.
+
+## Resultado
+
+Plataforma implantada em produção em cerca de 70 dias, com 12 painéis analíticos, um motor de consolidação regulatória para o SISAGUA e controle de acesso com 53 permissões. A aplicação usa Nuxt, FastAPI e Docker.

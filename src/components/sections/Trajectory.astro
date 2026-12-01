@@ -50,7 +50,7 @@ const typeLabel = (id: string) => timelineTypes.find((t) => t.id === id)?.label 
         </div>
         <h4 class="edu__course">{e.course}</h4>
         <p class="edu__org">{e.org}{e.load && ` · ${e.load}`}</p>
-        <p class="edu__work">{e.work}</p>
+        {e.work && <p class="edu__work">{e.work}</p>}
         <div class="edu__foot">
           <Tags items={e.tags} />
           <Status tone={e.status === 'andamento' ? 'experimento' : 'producao'} label={EDU_LABEL[e.status]} />
@@ -59,8 +59,8 @@ const typeLabel = (id: string) => timelineTypes.find((t) => t.id === id)?.label 
     ))}
   </ol>
 
-  <div class="split">
-    <div>
+  <div class={publications.length ? 'split' : ''}>
+    {publications.length > 0 && <div>
       <h3 class="sec__label">Publicações</h3>
       <ul class="pubs">
         {publications.map((p) => (
@@ -70,9 +70,9 @@ const typeLabel = (id: string) => timelineTypes.find((t) => t.id === id)?.label 
           </li>
         ))}
       </ul>
-    </div>
+    </div>}
     <div>
-      <h3 class="sec__label">Certificações e prêmios</h3>
+      <h3 class="sec__label">Certificações</h3>
       <div class="awards">
         {awards.map((g) => (
           <div class="awards__group">

@@ -668,10 +668,9 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .tl__org { color: var(--muted); font-weight: 400; }
 .tl__body p { color: var(--muted); max-width: 64ch; }
 .tl__type { font: 500 0.72rem/2.4 var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; }
-.tl[data-type="dev"] .tl__type { color: var(--lilas); }
-.tl[data-type="automacao"] .tl__type { color: var(--ok); }
-.tl[data-type="pesquisa"] .tl__type { color: var(--rosa); }
-:root[data-theme="light"] .tl[data-type="dev"] .tl__type { color: var(--roxo); }
+.tl[data-type="dados"] .tl__type { color: var(--lilas); }
+.tl[data-type="suporte"] .tl__type { color: var(--ok); }
+:root[data-theme="light"] .tl[data-type="dados"] .tl__type { color: var(--roxo); }
 
 .edu { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 8px; }
 .edu__item {
@@ -703,7 +702,49 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .awards__group li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
 .awards__y { font: 400 var(--s-1) var(--f-mono); color: var(--muted); }
 
-/* ---------- 05 · Contratação ---------- */
+/* ---------- 06 · Depoimentos ---------- */
+.depo + .depo { margin-top: 48px; }
+.depo__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.depo__hint { color: var(--muted); font-size: var(--s-1); }
+.depo__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.depo__card {
+  display: grid;
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.4s var(--spring);
+}
+.depo__card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; }
+.depo--cliente .depo__card::before { background: var(--neon); }
+.depo--colega .depo__card::before { background: var(--lilas); }
+.depo__card figure { display: grid; grid-template-rows: 1fr auto; gap: 24px; margin: 0; height: 100%; }
+.depo__quote { margin: 0; position: relative; padding-top: 28px; }
+.depo__quote::before {
+  content: "\201C"; position: absolute; top: -6px; left: -2px;
+  font: 900 3.2rem/1 var(--f-display); color: var(--rosa);
+}
+.depo__quote p { max-width: 60ch; }
+.depo__who { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.depo__avatar {
+  flex: none; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  font: 500 var(--s-1) var(--f-mono); letter-spacing: 0.05em;
+  border: 1px solid var(--line); background: var(--bg);
+}
+.depo--cliente .depo__avatar { color: var(--neon); }
+.depo--colega .depo__avatar { color: var(--lilas); }
+:root[data-theme="light"] .depo--colega .depo__avatar { color: var(--roxo); }
+.depo__id { display: grid; gap: 2px; min-width: 0; }
+.depo__name { font-weight: 600; }
+.depo__name a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.depo__role, .depo__ctx { font: 400 var(--s-1) var(--f-mono); color: var(--muted); }
+.depo__ctx { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+@media (hover: hover) { .depo__card:hover { border-color: var(--rosa); transform: translateY(-4px); } }
+@media (max-width: 1099px) { .depo__list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699px) { .depo__list { grid-template-columns: 1fr; } }
+
+/* ---------- 07 · Contratação ---------- */
 .hire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 .hire__card {
   display: grid; gap: 16px; align-content: start;
@@ -745,7 +786,7 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .faq details[open] summary::after { transform: rotate(45deg); color: var(--rosa); }
 .faq details p { color: var(--muted); max-width: 68ch; padding-bottom: 20px; }
 
-/* ---------- 06 · Contato ---------- */
+/* ---------- 08 · Contato ---------- */
 .contact__lead { margin-top: 24px; max-width: 50ch; font-size: var(--s1); }
 .contact__mail {
   display: inline-block; margin-top: 24px;
@@ -919,9 +960,13 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
   .side__head { grid-area: head; }
   .brand__role { display: none; }
   .nav { display: contents; }
-  .nav__list { grid-area: list; }
+  .nav__list { grid-area: list; flex-wrap: wrap; }
   .nav__list a { min-height: 36px; padding: 4px 0; }
   .prefs { grid-area: prefs; }
+}
+/* Tablet estreito: 8 itens no menu — sem os números, cabem em uma linha. */
+@media (max-width: 899px) and (min-width: 700px) {
+  .nav__n { display: none; }
 }
 
 /* =========================================================================
@@ -968,6 +1013,8 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
   .menu-open .nav__list li:nth-child(4) { animation-delay: 0.09s; }
   .menu-open .nav__list li:nth-child(5) { animation-delay: 0.12s; }
   .menu-open .nav__list li:nth-child(6) { animation-delay: 0.15s; }
+  .menu-open .nav__list li:nth-child(7) { animation-delay: 0.18s; }
+  .menu-open .nav__list li:nth-child(8) { animation-delay: 0.21s; }
   @keyframes menu-in { from { opacity: 0; transform: translateY(16px); } }
 
   .prefs { flex-wrap: wrap; }
