@@ -83,6 +83,70 @@
 
 ---
 
+## Biblioteca de referência de componentes e design
+
+### 4. shadcn.io — https://www.shadcn.io/
+
+> Adicionado em: 2026-11-27, a pedido da Carla.
+> Diferente dos outros: não é um portfólio para copiar a estética. É um **catálogo** para consultar **elementos** (componentes, blocos, efeitos) e **designs** prontos caso a gente queira usar.
+
+**O que é:** registro de componentes no estilo shadcn/ui, com hooks, exemplos, blocos e templates. **Não é o shadcn/ui oficial** (o oficial é https://ui.shadcn.com). O próprio site diz: *"shadcn.io is an independent project built on shadcn/ui."* Usa a mesma CLI e os mesmos tokens de tema do shadcn/ui. Não identifica quem mantém o projeto, só os perfis `github.com/shadcnio` e `x.com/shadcnio`.
+
+**Seções principais:**
+
+| Seção | Link | O que tem | Acesso |
+|---|---|---|---|
+| Componentes | https://www.shadcn.io/ui | 175 componentes React em 17 grupos (também há versões Vue, Svelte e Solid) | Grátis com conta |
+| Blocos | https://www.shadcn.io/blocks | 6.231 seções prontas em 56 categorias (Hero, Features, Pricing, FAQ, Contato, Galeria, Footer…) | Pro |
+| Templates | https://www.shadcn.io/template?group=premium | 14 sites completos em **Next.js** (há opções para portfólio) | Pro |
+| Charts | https://www.shadcn.io/charts | 331 gráficos de 45 tipos | Grátis com conta (o site se contradiz, ver abaixo) |
+| Exemplos | ex.: https://www.shadcn.io/form-examples | 1.033 exemplos em 52 galerias | Grátis com conta |
+| Hooks | https://www.shadcn.io/hooks | 35 hooks React | Grátis com conta |
+| Ícones | https://www.shadcn.io/icons | Mais de 294 mil ícones de 222 bibliotecas | Grátis com conta |
+| DESIGN.md | https://www.shadcn.io/design | Arquivos DESIGN.md de 500 marcas (cores, tipografia, regras) | Grátis |
+| Efeitos animados | dentro de /ui e /blocks | Botões animados (35), efeitos de texto (97), fundos (100), shaders WebGPU (100) | Alguns grátis, outros Pro |
+| Licença e preços | https://www.shadcn.io/license · https://www.shadcn.io/pricing | Regras de uso | — |
+
+**Componentes que interessam para o portfólio:**
+- **Efeitos:** 3D Card, 3D Marquee, 3D Pin, Animated Beam, Animated Tooltip, Motion Highlight. Servem de referência para micro-interações, na linha do Josh Comeau.
+- **Texto e fundos animados:** dão ideias para o hero e para variações da luz granulada.
+- **Interface:** Dialog (temos a janela de projeto), Carousel (temos o carrossel no modal do GitHub), Tabs e Toggle (filtro da trajetória), Tooltip, Command (paleta de busca), Timeline/Tree View (trajetória e publicações).
+- **Charts:** sparklines e métricas de impacto dos projetos de automação (o "toque próprio" da síntese abaixo).
+- **Blocos para consulta visual:** Hero, Features, Contact, Gallery, Team, Testimonials, FAQ, Footer, Navbar.
+
+**Como se instala (para quando formos usar):**
+- Os componentes são **copiados para dentro do projeto** (não viram dependência de pacote).
+- Pela CLI: `npx shadcn@latest add @shadcnio/<componente>` (ex.: `@shadcnio/button`). O registro `@shadcnio` vai no `components.json` e lê o token da variável `SHADCNIO_TOKEN` no `.env.local`. **O `.env.local` não pode ir para o Git.**
+- Cada componente também tem uma aba **Manual** para copiar o código direto.
+- O site tem guia de instalação para **Astro**. Ainda não lemos esse guia.
+
+**Requisitos técnicos e o que muda no nosso projeto:**
+- Os componentes pedem **TypeScript + Tailwind CSS v4 + tokens de tema do shadcn** (variáveis CSS, dark mode pela classe `.dark`).
+- No React, usam bibliotecas headless: **Base UI** (`@base-ui/react`, a padrão), Radix UI, React Aria ou Ark UI. Os ícones são do **Lucide** (`lucide-react`).
+- Segundo o FAQ, os blocos não usam biblioteca de animação, só CSS. Não confirmamos se algum componente animado usa Framer Motion.
+- ⚠️ **Nosso projeto não usa Tailwind.** O estilo fica em `src/styles/global.css`, com tokens próprios (ver [03-design-system.md](03-design-system.md)). Instalar pela CLI traria Tailwind, `components.json` e um segundo sistema de tokens. **Caminho recomendado:** usar o shadcn.io como **referência visual e de comportamento** e recriar o elemento com o nosso CSS. Se algum dia valer a pena instalar, isso vira uma decisão em [02-ideacao.md](02-ideacao.md).
+- No Astro, um componente React interativo precisa de diretiva de hidratação (`client:visible`, `client:idle`…), como já fazemos com a ilha 3D. Usar com moderação para não pesar o carregamento.
+
+**Licença (resumo de https://www.shadcn.io/license, lido em 2026-11-27):**
+- **Grátis:** os 175 componentes, hooks, exemplos, ícones e DESIGN.md. O FAQ diz que são open source e podem ser usados em projetos pessoais e comerciais.
+- **Pro Individual:** uso pessoal, não comercial. Permite expressamente *"Creating a personal website or portfolio by yourself"*, ou seja, cobre este portfólio. Não cobre trabalho para clientes.
+- **Pro Team** (até 5 pessoas) e **Organization:** permitem uso comercial.
+- **Proibido em qualquer plano:** redistribuir blocos ou componentes, publicar um repositório com eles, transformar o material em biblioteca, kit de Figma ou template, ou converter um template para outro framework e compartilhar. Como **o nosso repositório é público no GitHub**, colar código Pro aqui pode contar como publicação. Ler a licença antes.
+- **Preços** (2026-11-27): Individual US$ 49/mês ou US$ 16/mês no plano anual. Havia promoção "Black November" até 30/11/2026. Os preços mudam, confirmar no site.
+- Se cancelar o Pro, o que já estiver no projeto continua valendo, mas não dá para baixar novos itens.
+
+**Pontos não confirmados:** passos do guia de Astro, uso de Framer Motion, divisão exata entre grátis e Pro nos efeitos animados, e se Charts é grátis (a home diz que sim, a tabela de preços coloca em todos os planos).
+
+**Ideias para pegar:**
+- [ ] Ver os efeitos de texto e de fundo para variações do hero e da luz granulada
+- [ ] Ver os componentes de efeito (3D Card, Animated Beam, Motion Highlight) para micro-interações nos cards de projeto
+- [ ] Ver Charts para as sparklines e métricas de impacto dos projetos de automação
+- [ ] Ver os blocos de Hero, Contato e FAQ como comparação visual com as nossas seções
+- [ ] Ver o DESIGN.md de marcas para revisar o nosso design system
+- [ ] Antes de usar código Pro, conferir a licença (o repositório é público)
+
+---
+
 ## Referências extras (pesquisadas antes)
 
 | Site | Destaque |
@@ -107,6 +171,7 @@
 | Projeto em overlay + link para case | Barreto Lopes | Detalhe dos projetos |
 | Sidebar sticky + spotlight do cursor | Brittany | Alternativa de layout |
 | Contato direto (e-mail / WhatsApp) | Barreto Lopes + Lee | Footer |
+| Catálogo de componentes, efeitos e blocos | shadcn.io | Consultar antes de criar um elemento novo (recriar com o nosso CSS) |
 
 **Toque próprio:** cada projeto de automação mostra uma métrica de impacto (ex.: `−40h/mês`, `acurácia 94%`), mini sparkline e badge de status (✅ produção / 🧪 experimento).
 

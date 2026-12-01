@@ -1,5 +1,9 @@
 # Changelog
 
+## Não lançado
+### Documentação
+- **shadcn.io** adicionado em `01-inspiracoes.md` como catálogo de componentes, efeitos, blocos e designs. O registro traz seções, links, como instalar, requisitos (Tailwind v4, que o projeto não usa), licença Free e Pro, e cuidados por ser um repositório público.
+
 ## 2.5.0 — 2026-11-05
 ### Alterado
 - **Cursor:** em movimento, o anel agora se transforma (morph ponto a ponto) no contorno de um foguete de verdade: bico cônico, corpo, janelinha, aletas e bocal. As cores continuam as do site.
