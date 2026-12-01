@@ -116,7 +116,7 @@ const fmtDate = (iso: string) =>
          bolinhas e teclado só rolam o trilho até o slide certo. */
       const track = dlg.querySelector<HTMLElement>('[data-track]');
       const dots = [...dlg.querySelectorAll<HTMLButtonElement>('[data-dot]')];
-      const count = dlg.querySelector<HTMLElement>('[data-count]');
+      const count = dlg.querySelector<HTMLElement>('[data-gal-count]');
       const prev = dlg.querySelector<HTMLButtonElement>('[data-prev]');
       const next = dlg.querySelector<HTMLButtonElement>('[data-next]');
       let cur = 0;
