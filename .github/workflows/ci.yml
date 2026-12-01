@@ -1,0 +1,48 @@
+# =========================================================================
+# CI: build + testes Playwright (6 tamanhos de tela) antes do merge.
+# - Todo PR para develop, staging ou main.
+# - Todo push em develop e staging (a main já tem o deploy.yml).
+# Se falhar, os prints e traces dos testes ficam em "Artifacts" da execução.
+# =========================================================================
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, staging, main]
+  push:
+    branches: [develop, staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Instalar navegador do Playwright
+        run: npx playwright install --with-deps chromium
+      # `npm test` faz o build, sobe o preview e roda os testes (playwright.config.ts).
+      - name: Build + testes
+        run: npm test
+        env:
+          CI: true
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # API do GitHub no build, sem limite de taxa
+      - name: Guardar resultados dos testes
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
