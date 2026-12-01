@@ -10,6 +10,7 @@
                  (frontmatter = dados; corpo = estudo de caso)
    - formacao:   lista em src/content/formacao.yaml
    - trajetoria: lista em src/content/trajetoria.yaml
+   - depoimentos: lista em src/content/depoimentos.yaml (clientes e colegas)
    ========================================================================= */
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
@@ -25,12 +26,13 @@ const projetos = defineCollection({
     year: z.number().int(),
     role: z.string(),
     client: z.string(),
-    period: z.string(),
+    /** Opcional: duração do projeto, se souber. */
+    period: z.string().optional(),
     status: z.enum(['producao', 'experimento']),
     /** Métrica principal exibida na lista. */
     metric: z.object({ value: z.string(), label: z.string() }),
     /** Pontos da sparkline (qualquer escala; é normalizada). */
-    spark: z.array(z.number()).min(2),
+    spark: z.array(z.number()).min(2).optional(),
     problem: z.string(),
     solution: z.string(),
     /** Números de resultado (animados de 0 até o valor ao aparecer na tela). */
@@ -57,7 +59,7 @@ const formacao = defineCollection({
     period: z.string(),
     load: z.string().optional(),
     status: z.enum(['concluido', 'andamento']),
-    work: z.string(),
+    work: z.string().optional(),
     tags: z.array(z.string()),
   }),
 });
@@ -66,7 +68,7 @@ const trajetoria = defineCollection({
   loader: file('src/content/trajetoria.yaml'),
   schema: z.object({
     order: z.number().int(),
-    type: z.enum(['dev', 'automacao', 'pesquisa']),
+    type: z.enum(['dados', 'suporte']),
     period: z.string(),
     role: z.string(),
     org: z.string(),
@@ -75,4 +77,20 @@ const trajetoria = defineCollection({
   }),
 });
 
-export const collections = { projetos, formacao, trajetoria };
+const depoimentos = defineCollection({
+  loader: file('src/content/depoimentos.yaml'),
+  schema: z.object({
+    /** Bloco onde aparece: feedback de cliente ou de colega de trabalho. */
+    group: z.enum(['cliente', 'colega']),
+    order: z.number().int(),
+    name: z.string(),
+    role: z.string(),
+    /** Opcional: nem toda recomendação informa a empresa. */
+    org: z.string().optional(),
+    context: z.string().optional(),
+    quote: z.string(),
+    href: z.string().url().optional(),
+  }),
+});
+
+export const collections = { projetos, formacao, trajetoria, depoimentos };

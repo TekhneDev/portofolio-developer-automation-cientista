@@ -39,7 +39,9 @@ const plainTitle = p.title.replace(/\n/g, ' ');
 
     <dl class="facts">
       <div><dt>Cliente</dt><dd>{p.client}</dd></div>
-      <div><dt>Duração</dt><dd>{p.period}</dd></div>
+      {p.period
+        ? <div><dt>Duração</dt><dd>{p.period}</dd></div>
+        : <div><dt>Ano</dt><dd>{p.year}</dd></div>}
       <div><dt>Papel</dt><dd>{p.role}</dd></div>
     </dl>
 
