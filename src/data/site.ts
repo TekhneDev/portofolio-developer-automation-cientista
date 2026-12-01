@@ -25,7 +25,7 @@ export const profile = {
   email: 'contato@carlabraga.dev',          // [EDITAR]
   whatsapp: '5511999999999',               // [EDITAR] DDI + DDD + número, só dígitos
   whatsappMsg: 'Olá, Carla! Vi seu portfólio e gostaria de conversar sobre',
-  cv: 'curriculo-carla-braga.pdf',         // [EDITAR] arquivo em public/
+  cv: 'curriculo-carla-braga.pdf',         // arquivo em public/
   repo: 'https://github.com/TekhneDev/portofolio-developer-automation-cientista',
 
   socials: [
