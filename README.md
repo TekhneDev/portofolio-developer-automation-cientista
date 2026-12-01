@@ -62,6 +62,33 @@ Endereço: https://tekhnedev.github.io/portofolio-developer-automation-cientista
 
 Para domínio próprio ou Vercel, rode o build com `BASE_PATH=/` e `SITE_URL=https://seu-dominio`.
 
+## Fluxo de branches
+
+O projeto segue o Git Flow:
+
+| Branch | Para quê | Sai de | Volta para |
+|---|---|---|---|
+| `main` | Produção: o que está no ar. Cada push publica o site. | — | — |
+| `staging` | Homologação: versão candidata, conferida antes de ir ao ar. | `develop` | `main` |
+| `develop` | Integração: onde as funcionalidades prontas se juntam. | `main` | `staging` |
+| `feature/<nome>` | Uma funcionalidade ou melhoria (ex.: `feature/modal-projetos`). | `develop` | `develop` |
+| `fix/<nome>` | Correção sem urgência. | `develop` | `develop` |
+| `hotfix/<nome>` | Correção urgente do que está no ar. | `main` | `main` e `develop` |
+
+`main`, `staging` e `develop` são permanentes. As outras são criadas quando necessário e apagadas depois do merge.
+
+```bash
+# nova funcionalidade
+git switch develop && git pull
+git switch -c feature/minha-funcionalidade
+# ... commits ...
+git push -u origin feature/minha-funcionalidade   # abre PR para develop
+
+# levar para produção
+# PR develop → staging, conferir o build (npm run build && npm run preview, npm test)
+# PR staging → main: publica o site
+```
+
 ## Documentação
 
 Ideação, decisões, design system, arquitetura, roadmap e guia mobile ficam em [`docs/`](docs/README.md).
