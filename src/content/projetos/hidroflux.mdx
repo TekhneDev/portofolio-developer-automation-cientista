@@ -1,0 +1,33 @@
+---
+# Fonte: currículo (public/curriculo-carla-braga.pdf).
+title: "HidroFlux"
+order: 4
+year: 2026
+role: Liderança da concepção · dados e modelagem
+client: Sistemas de abastecimento do Distrito Federal
+status: producao
+metric: { value: "−70%", label: "no pico de memória do processamento" }
+problem: A geração e a calibração de modelos hidráulicos EPANET dependiam de 9 notebooks manuais, combinando dados de GIS, faturamento e telemetria SCADA.
+solution: Liderei a concepção do HidroFlux, solução de modelagem orientada a dados que integra GIS, faturamento e telemetria SCADA. Transformei os notebooks manuais em um pipeline reprodutível de 10 etapas, usado por engenheiros civis.
+results:
+  - { value: "10 sistemas", label: "de abastecimento do DF modelados" }
+  - { value: "10 etapas", label: "no pipeline reprodutível (antes, 9 notebooks)" }
+  - { value: "−70%", label: "pico de memória: de 2,6 GB para 778 MB" }
+stack: [Python, pandas, NetworkX, GeoPandas, EPANET, SCADA]
+links: {}
+---
+
+## Contexto
+
+Os modelos hidráulicos EPANET de 10 sistemas de abastecimento do DF precisavam ser gerados e calibrados a partir de dados de GIS, faturamento e telemetria SCADA — trabalho que estava espalhado em 9 notebooks manuais.
+
+## Decisões técnicas
+
+- **Pipeline reprodutível de 10 etapas** no lugar dos notebooks, usado por engenheiros civis.
+- **Tratamento estatístico de séries temporais** e **detecção de outliers com base em restrições físicas**.
+- **Análise de redes em grafos** com NetworkX e **dados geoespaciais** com GeoPandas.
+- **Otimização do processamento:** o pico de memória caiu de 2,6 GB para 778 MB (−70%).
+
+## Padrão de qualidade
+
+Na PGOQ Labs, no PGOQ Reports e no HidroFlux, defini o padrão de qualidade adotado: mais de 1.700 testes automatizados, integração contínua e Conventional Commits.

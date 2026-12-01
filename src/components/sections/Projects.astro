@@ -31,7 +31,7 @@ const projects = (await getCollection('projetos')).sort((a, b) => a.data.order -
           </span>
           <span class="proj__data">
             <span class="proj__metric"><strong>{p.data.metric.value}</strong> {p.data.metric.label}</span>
-            <Sparkline points={p.data.spark} />
+            {p.data.spark && <Sparkline points={p.data.spark} />}
             <Status tone={p.data.status} label={STATUS_LABEL[p.data.status]} />
           </span>
         </a>

@@ -1,0 +1,32 @@
+---
+# Fonte: currículo (public/curriculo-carla-braga.pdf).
+title: "PGOQ\nReports"
+order: 3
+year: 2026
+role: Automação de dados · Python
+client: CAESB · monitoramento da qualidade da água
+status: producao
+metric: { value: "IFQ e IB", label: "idênticos à tabela oficial" }
+problem: Os relatórios oficiais de monitoramento da qualidade da água eram montados à mão a partir de planilhas, com retrabalho manual e risco de erro em um processo regulado.
+solution: Automatizei os relatórios de ponta a ponta. Pipelines em pandas e NumPy tratam, validam e padronizam os dados laboratoriais, calculam os índices regulatórios IFQ e IB e geram os documentos finais em DOCX e PDF no padrão institucional.
+results:
+  - { value: "IFQ e IB", label: "com resultado idêntico ao da tabela oficial" }
+  - { value: "DOCX e PDF", label: "gerados no padrão institucional" }
+  - { value: "Ponta a ponta", label: "do dado laboratorial ao documento final" }
+stack: [Python, pandas, NumPy, pytest]
+links: {}
+---
+
+## Contexto
+
+Os relatórios oficiais de monitoramento da qualidade da água eram montados manualmente a partir de planilhas — um processo regulado, em que um erro de cálculo tem consequência.
+
+## Decisões técnicas
+
+- **Pipelines em pandas e NumPy** que tratam, validam e padronizam os dados laboratoriais antes de qualquer cálculo.
+- **Índices regulatórios IFQ e IB** calculados com resultado idêntico ao da tabela oficial, garantido por **teste de regressão com pytest**.
+- **Geração automática dos documentos finais** em DOCX e PDF no padrão institucional.
+
+## Resultado
+
+Eliminação do retrabalho manual e do risco de erro na montagem dos relatórios.

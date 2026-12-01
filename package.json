@@ -3,7 +3,7 @@
   "type": "module",
   "version": "2.0.0",
   "private": true,
-  "description": "Portfólio de Carla Braga — desenvolvedora full stack. Astro + React + Three.js + GSAP.",
+  "description": "Portfólio de Carla Braga — cientista de dados. Astro + React + Three.js + GSAP.",
   "engines": {
     "node": ">=22.12.0"
   },
