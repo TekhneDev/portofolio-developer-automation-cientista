@@ -1,0 +1,38 @@
+---
+# Fonte: currículo (public/curriculo-carla-braga.pdf).
+title: "Gêmeo Digital\nde Bombas"
+order: 1
+year: 2026
+role: Ciência de dados · machine learning
+client: CAESB · Estação Elevatória de Água Tratada de Valparaíso
+status: producao
+metric: { value: "R² 0,793", label: "na previsão da vazão horária" }
+problem: Manutenção preditiva de três bombas de cerca de 3.000 kW da Estação Elevatória de Água Tratada de Valparaíso, da CAESB, com dados espalhados entre SCADA e medições de vazão.
+solution: Integrei dados SCADA de pressão, potência, vibração e temperatura com medições de vazão em base horária, criei features de séries temporais e comparei Random Forest, XGBoost e LightGBM com validação temporal sem vazamento de dados e ajuste de hiperparâmetros com Optuna.
+results:
+  - { value: "R² 0,793", label: "LightGBM no conjunto de teste" }
+  - { value: "3 bombas", label: "de cerca de 3.000 kW monitoradas" }
+  - { value: "57 testes", label: "em pytest na segunda fase" }
+stack: [Python, LightGBM, XGBoost, scikit-learn, Optuna, statsmodels, Power BI, pytest]
+links: {}
+---
+
+## Contexto
+
+Gêmeo digital (digital twin) da Estação Elevatória de Água Tratada de Valparaíso (CAESB), desenvolvido no consórcio CONCREMAT–HWater para a manutenção preditiva de três bombas de cerca de 3.000 kW.
+
+## Primeira fase
+
+- Integração de dados SCADA (pressão, potência, vibração e temperatura) com medições de vazão em base horária.
+- Análise exploratória com autocorrelação, sazonalidade e curvas H×Q, e criação de features de séries temporais.
+- Comparação entre Random Forest, XGBoost e LightGBM, com **validação temporal sem vazamento de dados** e ajuste de hiperparâmetros com Optuna.
+- O LightGBM previu a vazão horária com **R² de 0,793 no teste** e, com inferência sem retreino, alimentou um alarme de degradação de rendimento e um painel Power BI para a operação.
+
+## Segunda fase
+
+Conduzo a segunda fase, que amplia a avaliação para três novas estações. Fiz a auditoria metodológica da fase anterior e redesenhei a abordagem:
+
+- **Referência física externa:** o rendimento passou a ser comparado com curvas de ensaio de bancada levadas à rotação real pelas leis de afinidade, em bombas com inversor de frequência.
+- **Detecção de degradação como teste de hipótese**, com controle de falso alarme, bootstrap e CUSUM, e saída em semáforo alinhada à ISO 9906.
+- **Projeto como pacote Python** no padrão Cookiecutter Data Science, com 57 testes em pytest, ruff, mkdocs e Git com pull requests.
+- Extração de dados de fábrica de databooks em PDF (PyMuPDF e regex), com linhagem e trilha de auditoria.

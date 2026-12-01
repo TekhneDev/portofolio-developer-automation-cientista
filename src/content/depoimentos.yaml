@@ -1,0 +1,34 @@
+# =========================================================================
+# Depoimentos — o que clientes e colegas de trabalho dizem.          [EDITAR]
+# -------------------------------------------------------------------------
+# group: cliente | colega   (define em qual bloco o depoimento aparece)
+# order: ordem dentro do bloco (menor primeiro)
+# role/org: cargo e empresa de quem escreveu
+# context: opcional — projeto ou período em que vocês trabalharam juntos
+# href: opcional — link para a recomendação original (ex.: LinkedIn)
+# =========================================================================
+
+# ---------- Clientes ----------
+# Nenhum depoimento de cliente ainda — o bloco "Clientes" fica escondido
+# até existir pelo menos um item com group: cliente.
+
+# ---------- Colegas de trabalho ----------
+# Recomendações recebidas no LinkedIn (copiadas do perfil, mai. 2026).
+# Para adicionar uma nova: copie o texto em LinkedIn → Recomendações → Recebidas.
+# Dica: se o texto tiver ": " (dois-pontos seguido de espaço), coloque-o entre aspas.
+- id: colega-gj-oliveira
+  group: colega
+  order: 1
+  name: G. J. Oliveira
+  role: Web Software Developer
+  org: Consórcio Concremat–Hwater
+  context: Recomendação no LinkedIn · mai. 2026
+  quote: Tive a oportunidade de trabalhar com Carla Braga no contexto do consórcio entre Concremat e Hwater, e posso destacar sua competência, comprometimento e excelente postura profissional no dia a dia das atividades.
+
+- id: colega-wellington-barros
+  group: colega
+  order: 2
+  name: Wellington Saraiva Barros
+  role: Analista de Dados · Engenharia de Dados
+  context: Recomendação no LinkedIn · mai. 2026
+  quote: "Recomendo a Carla Braga com total convicção da sua competência. Ela é uma profissional com um olhar extremamente afiado para a captação de insights e geração de valor de negócio. A Carla possui uma habilidade incrível de extrair informações relevantes de volumes de dados complexos e estruturar ecossistemas de Business Intelligence. Além disso, seu domínio em Data Storytelling é fenomenal: ela tem o dom de traduzir métricas técnicas em narrativas claras, dando pleno suporte à tomada de decisão estratégica, se mostrando uma profissional indispensável em qualquer equipe de dados."

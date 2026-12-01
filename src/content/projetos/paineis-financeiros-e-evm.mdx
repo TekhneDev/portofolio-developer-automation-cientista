@@ -1,0 +1,30 @@
+---
+# Fonte: currículo (public/curriculo-carla-braga.pdf).
+title: "Painéis\nFinanceiros e EVM"
+order: 5
+year: 2026
+role: Business Intelligence · Power BI
+client: CONCREMAT · diretoria e auditoria
+status: producao
+metric: { value: "47 meses", label: "de obra acompanhados no painel EVM" }
+problem: A diretoria e a auditoria precisavam acompanhar o desempenho financeiro da unidade de negócio e o andamento de uma obra de infraestrutura no Peru, com indicadores confiáveis a cada atualização mensal.
+solution: Desenvolvo e mantenho os painéis executivos de desempenho financeiro e o painel de Gestão de Valor Agregado (EVM) da obra. Modelei os dados em Power Query (M) dinâmico e DAX e criei uma rotina de validação em Python que confere cada indicador com as planilhas consolidadas antes da publicação.
+results:
+  - { value: "47 meses", label: "de contrato no painel EVM" }
+  - { value: "3 etapas", label: "com Curva S, SPI e saldo contratual" }
+  - { value: "100%", label: "dos indicadores conferidos a cada atualização" }
+stack: [Power BI, DAX, Power Query (M), Python, pandas, openpyxl]
+links: {}
+---
+
+## Contexto
+
+Dois conjuntos de painéis apresentados à diretoria e à auditoria:
+
+- **Desempenho financeiro da unidade de negócio:** receita bruta, despesas operacionais, resultado e margem, comparando realizado, reprogramado e previsto no SIGEC.
+- **Gestão de Valor Agregado (EVM)** de uma obra de infraestrutura no Peru, com Curva S, SPI e saldo contratual em três etapas e 47 meses.
+
+## Decisões técnicas
+
+- **Modelagem em Power Query (M) dinâmico e DAX.**
+- **Validação preventiva em Python** (pandas e openpyxl): a cada atualização mensal, uma rotina confere cada indicador com as planilhas consolidadas e aponta divergências antes da publicação, sem alterar as fontes originais.

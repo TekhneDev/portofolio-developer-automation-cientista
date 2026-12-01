@@ -1,0 +1,57 @@
+---
+/* =========================================================================
+   Testimonials.astro — 06 · Depoimentos
+   Dois blocos: feedback de clientes (projetos PJ) e de colegas de trabalho.
+   Conteúdo em src/content/depoimentos.yaml (campo `group` separa os blocos).
+   ========================================================================= */
+import { getCollection } from 'astro:content';
+import SectionHead from '../ui/SectionHead.astro';
+
+const all = (await getCollection('depoimentos')).map((d) => d.data).sort((a, b) => a.order - b.order);
+
+const groups = [
+  { id: 'cliente', label: 'Clientes', hint: 'Quem contratou projetos e acompanhou as entregas.' },
+  { id: 'colega', label: 'Colegas de trabalho', hint: 'Quem dividiu time, código e decisões comigo.' },
+] as const;
+
+const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join('');
+---
+<section class="sec" id="depoimentos" aria-labelledby="h-depo" data-morph="2">
+  <SectionHead n="06" id="h-depo" title="Depoimentos"
+    hint="O que dizem as pessoas que trabalharam comigo." />
+
+  {groups.map((g) => {
+    const items = all.filter((d) => d.group === g.id);
+    if (!items.length) return null;
+    return (
+      <div class={`depo depo--${g.id}`}>
+        <div class="depo__head">
+          <h3 class="sec__label" id={`depo-${g.id}`}>{g.label}</h3>
+          <p class="depo__hint">{g.hint}</p>
+        </div>
+        <ul class="depo__list" aria-labelledby={`depo-${g.id}`} data-reveal-group>
+          {items.map((d) => (
+            <li class="depo__card">
+              <figure>
+                <blockquote class="depo__quote"><p>{d.quote}</p></blockquote>
+                <figcaption class="depo__who">
+                  <span class="depo__avatar" aria-hidden="true">{initials(d.name)}</span>
+                  <span class="depo__id">
+                    <span class="depo__name">
+                      {d.href
+                        ? <a href={d.href} target="_blank" rel="noopener">{d.name}</a>
+                        : d.name}
+                    </span>
+                    <span class="depo__role">{d.org ? `${d.role} · ${d.org}` : d.role}</span>
+                    {d.context && <span class="depo__ctx">{d.context}</span>}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+</section>

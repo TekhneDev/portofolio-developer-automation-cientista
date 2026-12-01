@@ -1,6 +1,6 @@
 # Carla Braga — Portfólio
 
-Portfólio de desenvolvedora full stack, com formação em ciência e engenharia de automação.
+Portfólio de cientista de dados: machine learning, estatística, engenharia de dados e BI.
 
 **Stack:** Astro 7 · React 19 · TypeScript · three.js + React Three Fiber + drei + postprocessing · Leva · GSAP (ScrollTrigger, SplitText) · Lenis · MDX + Content Collections · Playwright · GitHub Actions.
 
@@ -25,6 +25,7 @@ Para testar no celular, na mesma rede Wi-Fi: `npm run dev -- --host` e abra o en
 | Projetos (um arquivo por projeto, com estudo de caso) | `src/content/projetos/*.mdx` |
 | Formação | `src/content/formacao.yaml` |
 | Trajetória profissional | `src/content/trajetoria.yaml` |
+| Depoimentos de clientes e colegas | `src/content/depoimentos.yaml` |
 | Perfil, contato, competências, lab, publicações, prêmios, CLT/PJ, FAQ | `src/data/site.ts` |
 | Currículo em PDF | `public/curriculo-carla-braga.pdf` |
 
@@ -37,11 +38,11 @@ Procure por `[EDITAR]`. Os campos são validados no build: se faltar algo obriga
 ```
 src/
   components/
-    sections/   Hero, Projects, Lab, Trajectory, Hiring, Contact
+    sections/   Hero, Projects, Lab, Trajectory, Testimonials, Hiring, Contact
     three/      DataCloud (carregador leve), Scene (R3F + Leva), shapes, shaders
     ui/         Tags, Status, Sparkline, SectionHead
     Sidebar.astro, Footer.astro
-  content/      projetos/*.mdx, formacao.yaml, trajetoria.yaml
+  content/      projetos/*.mdx, formacao.yaml, trajetoria.yaml, depoimentos.yaml
   content.config.ts   schemas (Zod) das coleções
   data/site.ts        conteúdo fixo
   layouts/Base.astro  <head>, View Transitions, cena 3D, scripts

@@ -1,39 +1,31 @@
 # =========================================================================
 # Trajetória profissional — mais recente primeiro (campo `order`).
-# type: dev | automacao | pesquisa  (é o que o filtro usa)        [EDITAR]
+# type: dados | suporte  (é o que o filtro usa)
+# Fonte: currículo (public/curriculo-carla-braga.pdf).
 # =========================================================================
-- id: fullstack-x
+- id: concremat
   order: 1
-  type: dev
-  period: 2024 — atual
-  role: Desenvolvedora Full Stack
-  org: Empresa X
-  text: Desenvolvimento de produtos web em Next.js e NestJS, desenho de APIs, revisão de código e definição de padrões de testes e CI/CD para o time.
-  tags: [Next.js, NestJS, PostgreSQL, AWS]
+  type: dados
+  period: 03/2026 — atual
+  role: Cientista de Dados
+  org: CONCREMAT (consórcio com a HWater) · Brasília
+  text: Machine learning e estatística aplicados a saneamento para a CAESB — gêmeo digital para manutenção preditiva de bombas, auditoria da base legada do LIMS, plataforma de BI PGOQ Labs, automação de relatórios regulatórios (PGOQ Reports) e modelagem hidráulica com o HidroFlux. Também desenvolvo os painéis executivos financeiros da unidade de negócio e o painel EVM de uma obra de infraestrutura no Peru.
+  tags: [Python, LightGBM, statsmodels, SQL Server, Power BI, FastAPI, Nuxt]
 
-- id: automacao-y
+- id: ebserh
   order: 2
-  type: automacao
-  period: 2022 — 2024
-  role: Engenheira de Automação
-  org: Empresa Y
-  text: Automação de processos industriais e administrativos, integração de CLP e SCADA com sistemas web e coleta de dados de sensores em tempo real.
-  tags: [Python, OPC UA, Node-RED, Grafana]
+  type: dados
+  period: 2023 — 2024
+  role: Estagiária em Análise de Dados
+  org: EBSERH · Brasília
+  text: Liderei o desenvolvimento de painéis Power BI com o inventário de equipamentos (desktops, switches, servidores e periféricos) dos 41 hospitais universitários da rede. Tratei dados brutos de planilhas extensas, automatizei etapas no Excel e integrei um inventário patrimonial vindo do MySQL a outro painel, com DAX e Power Query.
+  tags: [Power BI, DAX, Power Query, MySQL, Excel]
 
-- id: frontend-pj
+- id: conamad
   order: 3
-  type: dev
-  period: 2021 — 2022
-  role: Desenvolvedora Front-end (PJ)
-  org: Projetos sob demanda
-  text: Landing pages, dashboards e sistemas internos para pequenas e médias empresas, do levantamento de requisitos à publicação.
-  tags: [React, TypeScript, Vercel]
-
-- id: pesquisa-mestrado
-  order: 4
-  type: pesquisa
-  period: 2021 — 2023
-  role: Pesquisadora no mestrado
-  org: Laboratório de Automação · Universidade Z
-  text: Modelagem e análise de dados experimentais, pipelines reprodutíveis em Python e publicação de resultados em periódicos e congressos.
-  tags: [Python, Estatística, LaTeX]
+  type: suporte
+  period: 2022 — 2023
+  role: Estagiária em Suporte
+  org: Instituto Superior CONAMAD · Brasília
+  text: Atendimento a chamados de alunos, colaboradores e comunidade externa, coordenação de backups de arquivos e aulas via OneDrive e SharePoint, e configuração e manutenção de computadores, impressoras, switches e periféricos.
+  tags: [Azure, SharePoint, OneDrive, Redes, Infraestrutura]
