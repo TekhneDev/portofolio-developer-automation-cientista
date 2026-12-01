@@ -82,7 +82,11 @@ function inline(s: string): string {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')            // imagens
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')          // links → texto
     .replace(/<[^>]+>/g, '')                           // HTML
-    .replace(/(\*\*|__|\*|_|~~|`)/g, '')               // ênfases e código
+    .replace(/`([^`]*)`/g, '$1')                       // código inline
+    .replace(/~~(?=\S)(.+?)(?<=\S)~~/g, '$1')          // riscado
+    .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, '$2')   // negrito
+    // Itálico só nas bordas de palavra: BASE_PATH e snake_case ficam intactos.
+    .replace(/(^|[^\w*])([*_])(?=\S)(.+?)(?<=\S)\2(?![\w*])/g, '$1$3')
     .replace(/&nbsp;/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -113,8 +117,12 @@ export function readmeBlocks(md: string, max = 14): ReadmeBlock[] {
     para.push(line);
   }
   flush();
-  // Sem títulos órfãos no fim (seção cortada pelo limite).
-  const blocks = out.filter((b) => b.text).slice(0, max);
+  // Sem títulos vazios: seção que era só código/tabela (título seguido de
+  // outro título) ou cortada pelo limite no fim.
+  const blocks = out
+    .filter((b) => b.text)
+    .filter((b, i, all) => !(b.type === 'h' && all[i + 1]?.type === 'h'))
+    .slice(0, max);
   while (blocks.length && blocks[blocks.length - 1].type === 'h') blocks.pop();
   return blocks;
 }
