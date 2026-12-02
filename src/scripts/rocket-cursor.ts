@@ -16,8 +16,10 @@
    - A intensidade `s` vem da velocidade suavizada do ponteiro.
    - Tudo em SVG + transform, atualizado no gsap.ticker (sem reflow).
    - Só em desktop com mouse e sem "movimento reduzido" (quem chama decide).
+   - Som: a intensidade da chama vai para o motor de foguete (sound.ts).
    ========================================================================= */
 import gsap from 'gsap';
+import { sound } from './sound';
 
 const NS = 'http://www.w3.org/2000/svg';
 const SIZE = 140;           // área do SVG (px)
@@ -103,7 +105,7 @@ export function mountRocketCursor(host: HTMLElement) {
   /* --- Estado --- */
   const pos = { x: -300, y: -300 };
   const target = { x: -300, y: -300 };
-  let vx = 0, vy = 0, angle = 0, s = 0, hot = 0, hotTarget = 0, t = 0;
+  let vx = 0, vy = 0, angle = 0, s = 0, hot = 0, hotTarget = 0, t = 0, sent = -1;
 
   window.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -179,6 +181,10 @@ export function mountRocketCursor(host: HTMLElement) {
       e.setAttribute('r', (1.3 * (1 - life.t) + 0.3).toFixed(2));
       e.style.opacity = String(Math.max(0, fl - 0.2) * (1 - life.t) * m * FIRE_ALPHA);
     });
+
+    // Som do motor: mesma intensidade que desenha a chama (só envia se mudou).
+    const thrust = fl * m;
+    if (Math.abs(thrust - sent) > 0.01) { sent = thrust; sound.cursor(thrust); }
 
     g.setAttribute('transform', `rotate(${(angle * 180) / Math.PI} ${C} ${C})`);
     host.style.transform = `translate3d(${pos.x - C}px, ${pos.y - C}px, 0)`;
