@@ -10,7 +10,9 @@ import { githubExtras } from '../../data/github-extras';
 import SectionHead from '../ui/SectionHead.astro';
 import RepoModal from '../ui/RepoModal.astro';
 
-const gh = await getGithub();
+/** Quantos repositórios aparecem em "Atividade recente" (grade 2×2). */
+const REPOS_SHOWN = 4;
+const gh = await getGithub(GITHUB_USER, REPOS_SHOWN);
 const profileUrl = gh?.url ?? `https://github.com/${GITHUB_USER}`;
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });

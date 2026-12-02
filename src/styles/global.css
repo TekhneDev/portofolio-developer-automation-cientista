@@ -486,6 +486,8 @@ main:focus { outline: none; }
 .gh__profile .lab__go { margin-top: 0; }
 .gh__stats { margin-top: 16px; }
 .gh__stats dd { font-variant-numeric: tabular-nums; }
+.gh__repos { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 699px) { .gh__repos { grid-template-columns: 1fr; } }
 .gh__repos .lab__item h3 { overflow-wrap: anywhere; }
 .gh__repos .lab__item p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .gh__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; font: 500 0.75rem var(--f-mono); color: var(--muted); }
