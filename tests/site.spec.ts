@@ -3,11 +3,27 @@
    ========================================================================= */
 import { test, expect, type Page } from '@playwright/test';
 
-/** Coleta erros de JavaScript da página (falha o teste se houver). */
+/**
+ * Coleta erros da página (falha o teste se houver):
+ * - qualquer erro de JavaScript ou console.error;
+ * - qualquer recurso DO PRÓPRIO SITE que responda 4xx/5xx.
+ * Falhas de serviços externos (API e imagens do GitHub) NÃO contam: o site
+ * trata isso de propósito (fica o dado do build) e o limite de taxa da API
+ * do GitHub (403) é comum em IPs compartilhados, como o do CI.
+ * O navegador loga "Failed to load resource" sem a URL; por isso esse tipo
+ * é decidido pelo evento `response`, que tem a URL.
+ */
 function trackErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text());
+  });
+  page.on('response', (r) => {
+    if (r.status() >= 400 && new URL(r.url()).origin === new URL(page.url() || r.url()).origin) {
+      errors.push(`${r.status()} ${r.url()}`);
+    }
+  });
   return errors;
 }
 
