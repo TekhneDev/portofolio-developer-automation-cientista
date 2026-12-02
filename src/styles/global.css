@@ -789,7 +789,7 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .depo + .depo { margin-top: 48px; }
 .depo__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .depo__hint { color: var(--muted); font-size: var(--s-1); }
-.depo__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.depo__list { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; container: depo / inline-size; }
 .depo__card {
   display: grid;
   padding: 28px 24px 24px;
@@ -808,6 +808,7 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
   font: 900 3.2rem/1 var(--f-display); color: var(--rosa);
 }
 .depo__quote p { max-width: 60ch; }
+.depo__quote p + p { margin-top: 0.9em; }
 .depo__who { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .depo__avatar {
   flex: none; display: grid; place-items: center;
@@ -824,8 +825,162 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .depo__role, .depo__ctx { font: 400 var(--s-1) var(--f-mono); color: var(--muted); }
 .depo__ctx { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
 @media (hover: hover) { .depo__card:hover { border-color: var(--rosa); transform: translateY(-4px); } }
-@media (max-width: 1099px) { .depo__list { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 699px) { .depo__list { grid-template-columns: 1fr; } }
+/* Depoimentos são textos longos: um por linha, com linha de leitura confortável.
+   Com espaço (conteúdo ≥ 640 px), autor numa coluna à esquerda e texto à
+   direita — o mesmo desenho da Trajetória. Estreito: autor embaixo do texto.
+   A decisão é pela largura do conteúdo (container query), como nas fotos. */
+@container depo (min-width: 640px) {
+  .depo__card figure { grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: auto; gap: 32px; }
+  .depo__who {
+    order: -1; flex-direction: column; align-items: flex-start; align-self: start;
+    padding-top: 0; border-top: 0;
+  }
+  .depo__card { padding: 28px 28px 28px 24px; }
+}
+
+/* ---------- 06b · Colegas: faixa horizontal ("a carta em capítulos") ----------
+   Base (sem JS, toque, movimento reduzido): rolagem horizontal nativa com
+   encaixe. .hs--pinned (scripts/hscroll.ts): seção presa + rolagem vertical
+   vira horizontal. --p (0→1) = progresso: move gradientes e a barra. */
+.hs {
+  --hl-a: var(--lilas); --hl-b: var(--rosa); --hl-c: var(--neon);
+  position: relative; isolation: isolate;
+  container: hs / inline-size;
+  margin-top: 20px;
+}
+:root[data-theme="light"] .hs { --hl-a: var(--roxo); --hl-b: var(--rosa); --hl-c: var(--roxo); }
+
+/* Luz de fundo: duas manchas que atravessam a faixa conforme o progresso. */
+.hs::before {
+  content: ""; position: absolute; inset: 4% 0; z-index: -1; pointer-events: none;   /* sem vazar: nada de rolagem lateral */
+  background:
+    radial-gradient(38% 60% at calc(12% + var(--p) * 70%) 45%, color-mix(in oklab, var(--hl-a) 20%, transparent), transparent 70%),
+    radial-gradient(32% 55% at calc(88% - var(--p) * 60%) 65%, color-mix(in oklab, var(--hl-b) 16%, transparent), transparent 70%);
+  filter: blur(28px);
+}
+
+.hs__viewport {
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline-offset: 4px;
+  /* Bordas esmaecem em gradiente: o card vizinho aparece como prévia, sem corte seco. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.hs__viewport::-webkit-scrollbar { display: none; }
+.hs__track { display: flex; align-items: center; gap: 20px; width: max-content; padding: 6px 5cqi; }
+.hs__panel { scroll-snap-align: center; flex: none; width: min(90cqi, 600px); display: flex; }
+.hs__panel--intro { width: min(70cqi, 420px); }
+.hs__inner { width: 100%; transform-origin: 50% 60%; }
+
+/* Painel de abertura */
+.hs__panel--intro .hs__inner { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 8px 4px; }
+.hs__kicker { font: 500 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--hl-c); }
+:root[data-theme="light"] .hs__kicker { color: var(--roxo); }
+.hs__title {
+  display: flex; flex-direction: column;
+  font: 900 clamp(2rem, 1.2rem + 4cqi, 3.4rem)/0.9 var(--f-display); font-stretch: 125%;
+  letter-spacing: -0.03em; text-transform: uppercase;
+}
+.hs__title span:last-child { color: transparent; -webkit-text-stroke: 1.2px var(--lilas); padding-left: 0.4em; }
+:root[data-theme="light"] .hs__title span:last-child { -webkit-text-stroke-color: var(--roxo); }
+.hs__meta { color: var(--muted); font-size: var(--s-1); }
+.hs__cue { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 500 var(--s-1) var(--f-mono); color: var(--ink); }
+.hs__cue--pin { display: none; }
+.hs--pinned .hs__cue--pin { display: inline; }
+.hs--pinned .hs__cue--swipe { display: none; }
+.hs__arrow { display: inline-block; color: var(--hl-b); animation: hs-nudge 1.6s var(--ease) infinite; }
+@keyframes hs-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+
+/* Painéis de citação */
+.hs__card {
+  display: grid; align-content: start; gap: 18px; margin: 0;
+  padding: 26px 26px 22px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  position: relative; overflow: hidden;
+}
+.hs__card::before {                      /* fio de luz no topo, segue o progresso */
+  content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+  background: linear-gradient(90deg, var(--hl-a), var(--hl-b), var(--hl-c), var(--hl-a));
+  background-size: 300% 100%; background-position: calc(var(--p) * 100%) 0;
+}
+.hs__who { display: flex; align-items: center; gap: 12px; }
+.hs__id { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.hs__part { font: 500 var(--s-1) var(--f-mono); color: var(--muted); letter-spacing: 0.06em; }
+.hs__quote { margin: 0; }
+.hs__quote p { font-size: clamp(0.98rem, 0.82rem + 0.9cqi, 1.3rem); line-height: 1.55; }
+@container hs (max-width: 480px) {
+  .hs__card { padding: 20px 18px 18px; gap: 14px; }
+  .hs__track { gap: 12px; }
+}
+.hs__card .depo__ctx { margin-top: 2px; }
+
+/* Destaques: gradiente que anda com a rolagem + sublinhado que acende
+   quando o painel é visto. Sublinhado nativo (text-decoration) para seguir
+   cada linha quando a frase quebra. */
+mark.hl {
+  color: var(--ink); font-weight: 600;
+  background: linear-gradient(90deg, var(--hl-a), var(--hl-b), var(--hl-c), var(--hl-a));
+  background-size: 300% 100%;
+  background-position: calc(var(--p, 0.5) * 100%) 50%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.9s var(--ease) 0.2s;
+}
+.is-seen mark.hl, mark.hl.is-on { text-decoration-color: color-mix(in oklab, var(--hl-b) 75%, transparent); }
+mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
+@keyframes hl-flash {
+  0%, 100% { filter: none; }
+  20%, 60% { filter: drop-shadow(0 0 10px color-mix(in oklab, var(--hl-b) 80%, transparent)); }
+}
+
+/* Painel final: chips "Em destaque" */
+.hs__panel--words .hs__inner { display: grid; align-content: center; gap: 14px; padding: 8px 4px; }
+.hs__words-title { font: 800 var(--s2)/1.1 var(--f-display); font-stretch: 110%; }
+.hs__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hs__chip {
+  min-height: 40px; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  font-size: var(--s-1); text-align: left; color: var(--ink);
+  transition: border-color 0.25s, transform 0.35s var(--spring), opacity 0.5s var(--ease);
+}
+.hs__chip:hover, .hs__chip:focus-visible { border-color: var(--hl-b); transform: translateY(-2px); }
+.hs__note { color: var(--muted); font-size: var(--s-1); }
+
+/* Pop-in dos chips quando o painel final chega ao centro (só com movimento). */
+@media (prefers-reduced-motion: no-preference) {
+  .hs__panel--words:not(.is-seen) .hs__chip { opacity: 0; transform: translateY(10px) scale(0.92); }
+  .hs__panel--words.is-seen .hs__chips li { transition-delay: calc(var(--i) * 45ms); }
+  .hs__panel--words.is-seen .hs__chip { transition-delay: calc(var(--i) * 45ms); }
+}
+
+/* Barra de progresso */
+.hs__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; margin-top: 18px; }
+.hs__rail { grid-column: 1 / -1; height: 2px; background: var(--line); overflow: hidden; border-radius: 2px; }
+.hs__fill {
+  display: block; height: 100%; transform-origin: left; transform: scaleX(max(0.04, var(--p)));
+  background: linear-gradient(90deg, var(--hl-a), var(--hl-b), var(--hl-c));
+}
+.hs__count { font: 500 var(--s-1) var(--f-mono); color: var(--muted); order: 2; }
+.hs__label { font: 500 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); order: 1; }
+
+/* Modo preso (desktop): a faixa é movida pelo GSAP; nada de rolagem própria. */
+.hs--pinned .hs__viewport { overflow: hidden; scroll-snap-type: none; }
+.hs--pinned .hs__panel { width: min(78cqi, 620px); }
+.hs--pinned .hs__panel--intro { width: min(56cqi, 420px); }
+.hs--pinned .hs__panel--words { width: min(78cqi, 600px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs__arrow { animation: none; }
+  mark.hl { text-decoration-color: color-mix(in oklab, var(--hl-b) 75%, transparent); transition: none; }
+}
 
 /* ---------- 07 · Contratação ---------- */
 .hire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }

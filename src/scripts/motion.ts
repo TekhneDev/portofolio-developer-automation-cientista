@@ -86,6 +86,13 @@ if (finePointer && !reduce) {
 let ctx: gsap.Context | null = null;
 const splits: SplitText[] = [];
 
+// Pedido para rolar até um ponto (ex.: destaque dos depoimentos → trecho no contexto).
+window.addEventListener(EVT.scrollTo, (e) => {
+  const { y } = (e as CustomEvent<{ y: number }>).detail;
+  if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+  else window.scrollTo({ top: y, behavior: 'auto' });
+});
+
 // Filtro da trajetória mudou a altura da página → recalcula os gatilhos.
 window.addEventListener(EVT.layout, () => ScrollTrigger.refresh());
 

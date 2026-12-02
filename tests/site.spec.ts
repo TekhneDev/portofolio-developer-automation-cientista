@@ -122,3 +122,54 @@ test('hero: retrato ao lado do texto quando cabe, acima dele quando não', async
     expect(r.photo.h).toBeLessThanOrEqual(vh * 0.4);
   }
 });
+
+test('depoimentos: faixa horizontal com destaques e navegação pelo "Em destaque"', async ({ page }) => {
+  await page.goto('./');
+  const hs = page.locator('[data-hs]');
+  // 1 abertura + 1 painel por parágrafo + 1 painel final; destaques viram <mark>.
+  await expect(hs.locator('[data-hs-panel]')).toHaveCount(6);
+  await expect(hs.locator('mark.hl')).toHaveCount(12);
+  await expect(hs.locator('.hs__chip')).toHaveCount(12);
+
+  // A faixa não cria rolagem lateral na página.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+  // Modo: presa no desktop com mouse e espaço; nativa (deslizar) no toque.
+  const pinned = await hs.evaluate((el) => el.classList.contains('hs--pinned'));
+  const touch = await page.evaluate(() => matchMedia('(pointer: coarse)').matches || !matchMedia('(hover: hover)').matches);
+  if (touch) expect(pinned).toBe(false);
+
+  // Clicar num destaque leva ao painel certo (a barra mostra o autor e a parte).
+  const chip = hs.locator('.hs__chip', { hasText: 'lado humano e colaborativo' });
+  if (pinned) {
+    // Como um usuário: roda do mouse até o fim da faixa presa (painel final).
+    // (window.scrollTo briga com a rolagem suave; a roda passa pelo mesmo
+    // caminho do visitante.)
+    await page.waitForFunction(() => document.querySelector('[data-hs]')!.parentElement!.classList.contains('pin-spacer'));
+    await hs.scrollIntoViewIfNeeded();
+    const vp = page.viewportSize()!;
+    await page.mouse.move(vp.width / 2, vp.height / 2);
+    const label = hs.locator('[data-hs-label]');
+    for (let i = 0; i < 60 && (await label.textContent()) !== 'Em destaque'; i++) {
+      await page.mouse.wheel(0, 400);
+      await page.waitForTimeout(150);
+    }
+    await expect(label).toHaveText('Em destaque', { timeout: 4000 });
+  } else {
+    await hs.scrollIntoViewIfNeeded();
+    await hs.locator('[data-hs-viewport]').evaluate((v) => v.scrollTo({ left: v.scrollWidth, behavior: 'instant' }));
+  }
+  // Pelo teclado (foco + Enter): no modo preso a faixa se move com a página,
+  // então o clique do Playwright esperaria o chip "parar" para sempre.
+  await chip.focus();
+  await page.keyboard.press('Enter');
+  await expect(hs.locator('[data-hs-label]')).toHaveText('G. J. Oliveira · 3/3', { timeout: 6000 });
+  // O painel de destino fica visível dentro da faixa.
+  const visible = await page.evaluate(() => {
+    const v = document.querySelector('[data-hs-viewport]')!.getBoundingClientRect();
+    const p = document.getElementById('hs-g-j-oliveira-3')!.getBoundingClientRect();
+    const cx = p.left + p.width / 2;
+    return cx > v.left && cx < v.right;
+  });
+  expect(visible).toBe(true);
+});
