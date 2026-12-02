@@ -3,6 +3,14 @@
    Testimonials.astro — 06 · Depoimentos
    Dois blocos: feedback de clientes (projetos PJ) e de colegas de trabalho.
    Conteúdo em src/content/depoimentos.yaml (campo `group` separa os blocos).
+
+   Colegas = "a carta em capítulos": faixa horizontal (scripts/hscroll.ts).
+   - Cada parágrafo de cada recomendação é um painel; abre com um painel de
+     título e fecha com "Em destaque" (os trechos marcados com ==assim==).
+   - Os destaques viram <mark>: gradiente que se move com a rolagem e um
+     traço que se desenha quando o painel chega ao centro.
+   - Clicar num destaque do painel final leva ao trecho no contexto.
+   - Sem JS: a faixa rola na horizontal com encaixe (scroll-snap).
    ========================================================================= */
 import { getCollection } from 'astro:content';
 import SectionHead from '../ui/SectionHead.astro';
@@ -18,6 +26,27 @@ const groups = [
 
 const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]!.toUpperCase()).join('');
+
+/** "G. J. Oliveira" → "g-j-oliveira" (id dos painéis). */
+const slug = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Parágrafos do texto (separados por linha em branco). */
+const paragraphs = (q: string) => q.trim().split(/\n\s*\n/).map((p) => p.trim());
+/** Trechos do parágrafo: texto comum e destaques (==assim==). */
+const segments = (p: string) =>
+  p.split(/==(.+?)==/).map((t, i) => ({ t, hl: i % 2 === 1 })).filter((s) => s.t);
+
+/* ---- Painéis da faixa de colegas ---- */
+const colegas = all.filter((d) => d.group === 'colega');
+type Panel = { id: string; d: (typeof colegas)[number]; part: number; parts: number; text: string };
+const panels: Panel[] = colegas.flatMap((d) => {
+  const ps = paragraphs(d.quote);
+  return ps.map((text, i) => ({ id: `hs-${slug(d.name)}-${i + 1}`, d, part: i + 1, parts: ps.length, text }));
+});
+const highlights = panels.flatMap((p) =>
+  segments(p.text).filter((s) => s.hl).map((s) => ({ text: s.t, panel: p.id, who: p.d.name })));
+const totalPanels = panels.length + 2;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="sec" id="depoimentos" aria-labelledby="h-depo" data-morph="2">
   <SectionHead n="06" id="h-depo" title="Depoimentos"
@@ -36,6 +65,80 @@ const initials = (name: string) =>
   {groups.map((g) => {
     const items = all.filter((d) => d.group === g.id);
     if (!items.length) return null;
+
+    if (g.id === 'colega') return (
+      <div class="depo depo--colega">
+        <div class="depo__head">
+          <h3 class="sec__label" id="depo-colega">{g.label}</h3>
+          <p class="depo__hint">{g.hint}</p>
+        </div>
+
+        <div class="hs" data-hs style="--p:0">
+          <div class="hs__viewport" data-hs-viewport tabindex="0" role="region"
+            aria-labelledby="depo-colega" aria-describedby="hs-dica">
+            <ol class="hs__track" data-hs-track>
+              <li class="hs__panel hs__panel--intro" data-hs-panel data-label="Abertura">
+                <div class="hs__inner">
+                  <p class="hs__kicker">Recomendações · LinkedIn</p>
+                  <p class="hs__title"><span>O que dizem</span><span>de mim</span></p>
+                  <p class="hs__meta">{colegas.length} recomendações · {highlights.length} trechos em destaque</p>
+                  <p class="hs__cue" id="hs-dica">
+                    <span class="hs__cue--pin">Continue rolando: a faixa anda para o lado</span>
+                    <span class="hs__cue--swipe">Deslize para o lado</span>
+                    <span aria-hidden="true" class="hs__arrow">→</span>
+                  </p>
+                </div>
+              </li>
+
+              {panels.map((p) => (
+                <li class="hs__panel hs__panel--quote" data-hs-panel id={p.id}
+                  data-label={`${p.d.name}${p.parts > 1 ? ` · ${p.part}/${p.parts}` : ''}`}>
+                  <figure class="hs__inner hs__card">
+                    <figcaption class="hs__who">
+                      <span class="depo__avatar" aria-hidden="true">{initials(p.d.name)}</span>
+                      <span class="hs__id">
+                        <span class="depo__name">
+                          {p.d.href ? <a href={p.d.href} target="_blank" rel="noopener">{p.d.name}</a> : p.d.name}
+                        </span>
+                        <span class="depo__role">{p.d.org ? `${p.d.role} · ${p.d.org}` : p.d.role}</span>
+                      </span>
+                      {p.parts > 1 && <span class="hs__part" aria-label={`Parte ${p.part} de ${p.parts}`}>{p.part}/{p.parts}</span>}
+                    </figcaption>
+                    <blockquote class="hs__quote">
+                      <p>{segments(p.text).map((s) => s.hl ? <mark class="hl">{s.t}</mark> : s.t)}</p>
+                    </blockquote>
+                    {p.d.context && <p class="depo__ctx">{p.d.context}</p>}
+                  </figure>
+                </li>
+              ))}
+
+              <li class="hs__panel hs__panel--words" data-hs-panel data-label="Em destaque">
+                <div class="hs__inner">
+                  <p class="hs__kicker">Em destaque</p>
+                  <p class="hs__words-title">O que mais marcou quem trabalhou comigo</p>
+                  <ul class="hs__chips">
+                    {highlights.map((h, i) => (
+                      <li style={`--i:${i}`}>
+                        <button type="button" class="hs__chip" data-hs-goto={h.panel} data-hs-text={h.text}
+                          aria-label={`${h.text} — ver no contexto (${h.who})`}>{h.text}</button>
+                      </li>
+                    ))}
+                  </ul>
+                  <p class="hs__note">Toque em um destaque para ver a frase no contexto.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="hs__bar" aria-hidden="true">
+            <span class="hs__rail"><span class="hs__fill"></span></span>
+            <span class="hs__count"><span data-hs-count>{pad(1)}</span> / {pad(totalPanels)}</span>
+            <span class="hs__label" data-hs-label>Abertura</span>
+          </div>
+        </div>
+      </div>
+    );
+
     return (
       <div class={`depo depo--${g.id}`}>
         <div class="depo__head">
@@ -46,14 +149,14 @@ const initials = (name: string) =>
           {items.map((d) => (
             <li class="depo__card">
               <figure>
-                <blockquote class="depo__quote"><p>{d.quote}</p></blockquote>
+                <blockquote class="depo__quote">
+                  {paragraphs(d.quote).map((par) => <p>{segments(par).map((s) => s.hl ? <mark class="hl is-on">{s.t}</mark> : s.t)}</p>)}
+                </blockquote>
                 <figcaption class="depo__who">
                   <span class="depo__avatar" aria-hidden="true">{initials(d.name)}</span>
                   <span class="depo__id">
                     <span class="depo__name">
-                      {d.href
-                        ? <a href={d.href} target="_blank" rel="noopener">{d.name}</a>
-                        : d.name}
+                      {d.href ? <a href={d.href} target="_blank" rel="noopener">{d.name}</a> : d.name}
                     </span>
                     <span class="depo__role">{d.org ? `${d.role} · ${d.org}` : d.role}</span>
                     {d.context && <span class="depo__ctx">{d.context}</span>}
@@ -67,3 +170,7 @@ const initials = (name: string) =>
     );
   })}
 </section>
+
+<script>
+  import '../../scripts/hscroll';
+</script>

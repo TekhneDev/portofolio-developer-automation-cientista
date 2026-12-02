@@ -13,6 +13,7 @@
    4. Copiar e-mail
    5. Altura do header (âncoras não ficam escondidas atrás dele)
    ========================================================================= */
+import { sound } from './sound';
 import { EVT, emit } from '../lib/bus';
 
 const root = document.documentElement;
@@ -26,22 +27,8 @@ const store = {
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sem storage */ } },
 };
 
-/* ---------- Som: "blip" gerado na hora (Web Audio), desligado por padrão ---------- */
-let soundOn = store.get('cb-sound') === 'on';
-let audio: AudioContext | undefined;
-export function blip(freq = 660) {
-  if (!soundOn) return;
-  audio ??= new AudioContext();
-  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-  o.type = 'sine';
-  o.frequency.setValueAtTime(freq, t);
-  o.frequency.exponentialRampToValueAtTime(freq * 0.66, t + 0.06);
-  g.gain.setValueAtTime(0.04, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
-  o.connect(g).connect(audio.destination);
-  o.start(t);
-  o.stop(t + 0.09);
-}
+/* ---------- Som: motor de foguete + bipes (scripts/sound.ts), desligado por padrão ---------- */
+export const blip = (freq = 660) => sound.blip(freq);
 
 /* =========================================================================
    Listeners GLOBAIS (registrados uma vez, valem para todas as páginas)
@@ -146,7 +133,7 @@ function setupPrefs(signal: AbortSignal) {
     btn('theme').setAttribute('aria-pressed', String(light));
     $<HTMLMetaElement>('meta[name="theme-color"]')!.content = light ? '#F5F0FB' : '#0E0A14';
   };
-  const syncSound = () => btn('sound').setAttribute('aria-pressed', String(soundOn));
+  const syncSound = () => btn('sound').setAttribute('aria-pressed', String(sound.isOn()));
 
   btn('theme').addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
@@ -156,11 +143,10 @@ function setupPrefs(signal: AbortSignal) {
     blip(700);
   }, { signal });
 
+  // Ligar toca a decolagem; desligar, o "pff" do motor cortado.
   btn('sound').addEventListener('click', () => {
-    soundOn = !soundOn;
-    store.set('cb-sound', soundOn ? 'on' : 'off');
+    sound.setOn(!sound.isOn());
     syncSound();
-    blip(880);
   }, { signal });
 
   // Calibrar: no celular o botão fica dentro do menu, então fecha o menu antes.

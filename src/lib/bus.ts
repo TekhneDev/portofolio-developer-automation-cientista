@@ -36,6 +36,8 @@ export const EVT = {
   lock: 'cb:lock',
   /** O layout mudou de altura (ex.: filtro) — ScrollTrigger precisa recalcular. */
   layout: 'cb:layout',
+  /** Rolar a página até uma posição (detail: { y: number }) — usa a rolagem suave se existir. */
+  scrollTo: 'cb:scroll-to',
 } as const;
 
 export const emit = (name: string, detail?: unknown) =>
