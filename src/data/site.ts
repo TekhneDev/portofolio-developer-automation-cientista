@@ -11,7 +11,7 @@ export const profile = {
   role: 'Cientista de Dados',
   tagline: 'Machine learning, estatística e dados para problemas reais de engenharia.',
   lede:
-    'Cientista de dados, fluente em inglês, com MBA em Inteligência Artificial pela PUC-RS e experiência no ciclo ' +
+    'Cientista de dados, fluente em inglês, com MBA em Inteligência Artificial, Data Science e Big Data pela PUC-RS e experiência no ciclo ' +
     'completo de dados, da auditoria de bases legadas ao modelo em produção. No consórcio da ' +
     'CONCREMAT com a HWater, aplico machine learning e estatística a saneamento e engenharia: ' +
     'manutenção preditiva de bombas, detecção de degradação, séries temporais e redes em grafos. ' +
