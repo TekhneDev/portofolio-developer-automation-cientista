@@ -6,6 +6,8 @@
    ========================================================================= */
 import { getCollection } from 'astro:content';
 import SectionHead from '../ui/SectionHead.astro';
+import Photo from '../ui/Photo.astro';
+import apresentacao from '../../assets/fotos/carla-apresentacao.jpg';
 
 const all = (await getCollection('depoimentos')).map((d) => d.data).sort((a, b) => a.order - b.order);
 
@@ -20,6 +22,16 @@ const initials = (name: string) =>
 <section class="sec" id="depoimentos" aria-labelledby="h-depo" data-morph="2">
   <SectionHead n="06" id="h-depo" title="Depoimentos"
     hint="O que dizem as pessoas que trabalharam comigo." />
+
+  <Photo
+    class="depo__photo"
+    src={apresentacao}
+    alt="Carla Braga sorrindo enquanto apresenta um projeto, ao lado de dois colegas, diante de uma tela de projeção"
+    ratio="2/1" focus="50% 100%"
+    narrow={{ ratio: '3/2' }}
+    index="02/03" caption="Apresentação em equipe"
+    sizes="(min-width: 1100px) 900px, 100vw"
+  />
 
   {groups.map((g) => {
     const items = all.filter((d) => d.group === g.id);

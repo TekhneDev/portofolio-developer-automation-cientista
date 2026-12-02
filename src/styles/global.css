@@ -378,6 +378,86 @@ main:focus { outline: none; }
 
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
+/* Hero: texto + retrato (ver "Padrão de fotos" logo abaixo). */
+.hero__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--photo-w);
+  gap: clamp(28px, 5cqi, 64px); align-items: start;
+  margin-top: 40px;
+}
+.hero__grid .hero__lede { margin-top: 0; }
+.hero__grid .avail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero__photo { margin-top: 6px; }
+@container hero (max-width: 639px) {
+  .hero__grid { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+  .hero__photo { order: -1; margin-top: 0; }
+  /* Retrato quadrado: no estreito não ocupa a largura toda. */
+  .hero__photo--quadrado { width: min(100%, 280px, 36svh); }
+}
+
+/* ---------- Foto em moldura (components/ui/Photo.astro) ----------
+   Foto natural; a moldura é que é "instrumento": passe-partout de 6 px,
+   linha fina e marcas de canto que se abrem no hover.
+
+   PADRÃO DE FOTOS (vale para hero, depoimentos e contato):
+   - A decisão é pela largura do CONTEÚDO da seção (container query),
+     não da janela: a barra lateral e o zoom do sistema mudam o espaço real.
+   - Conteúdo ≥ 640 px: retrato vertical 4:5 ao lado do texto, com largura
+     --photo-w (168–300 px, 28% da seção).
+   - Conteúdo < 640 px: coluna única e a foto usa o `narrow` do componente
+     (faixa, ou o mesmo recorte vertical/quadrado em tamanho limitado), para
+     não empurrar o texto para fora da primeira tela. */
+.hero, .contact { --photo-w: clamp(168px, 28cqi, 300px); }
+.hero { container-name: hero; }
+.contact { container: contato / inline-size; }
+.photo { --ratio: var(--r, 4/5); --focus: var(--f, 50% 40%); --zoom: var(--z, 1); margin: 0; display: grid; gap: 10px; }
+@container hero (max-width: 639px) {
+  .photo { --ratio: var(--r-sm, var(--r)); --focus: var(--f-sm, var(--f)); --zoom: var(--z-sm, var(--z)); }
+}
+@container contato (max-width: 639px) {
+  .photo { --ratio: var(--r-sm, var(--r)); --focus: var(--f-sm, var(--f)); --zoom: var(--z-sm, var(--z)); }
+}
+@media (max-width: 699px) {
+  .depo__photo { --ratio: var(--r-sm, var(--r)); }
+}
+.photo__frame {
+  position: relative; aspect-ratio: var(--ratio, 4/5);
+  padding: 6px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+}
+.photo__frame picture { display: block; width: 100%; height: 100%; overflow: hidden; }
+.photo__frame img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--focus, 50% 40%);
+  transform: scale(var(--zoom, 1)); transform-origin: var(--focus, 50% 40%);
+  transition: transform 1.4s var(--ease);
+}
+.photo__corner {
+  position: absolute; width: 12px; height: 12px;
+  border: 0 solid var(--lilas);
+  transition: width 0.5s var(--spring), height 0.5s var(--spring), border-color 0.3s;
+  pointer-events: none;
+}
+.photo__corner--tl { top: -5px; left: -5px; border-top-width: 1px; border-left-width: 1px; }
+.photo__corner--tr { top: -5px; right: -5px; border-top-width: 1px; border-right-width: 1px; }
+.photo__corner--bl { bottom: -5px; left: -5px; border-bottom-width: 1px; border-left-width: 1px; }
+.photo__corner--br { bottom: -5px; right: -5px; border-bottom-width: 1px; border-right-width: 1px; }
+:root[data-theme="light"] .photo__corner { border-color: var(--roxo); }
+@media (hover: hover) {
+  .photo:hover .photo__frame img { transform: scale(calc(var(--zoom, 1) * 1.03)); }
+  .photo:hover .photo__corner { width: 22px; height: 22px; border-color: var(--neon); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo__frame img, .photo__corner { transition: none; }
+}
+.photo__cap {
+  display: flex; justify-content: space-between; gap: 12px;
+  font: 500 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.photo__idx { color: var(--neon); }
+:root[data-theme="light"] .photo__idx { color: var(--roxo); }
+
 /* Entrada do hero: feita pelo GSAP em scripts/motion.ts (SplitText). */
 
 /* LED */
@@ -705,6 +785,7 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .awards__y { font: 400 var(--s-1) var(--f-mono); color: var(--muted); }
 
 /* ---------- 06 · Depoimentos ---------- */
+.depo__photo { margin: 32px 0 48px; }
 .depo + .depo { margin-top: 48px; }
 .depo__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .depo__hint { color: var(--muted); font-size: var(--s-1); }
@@ -801,6 +882,17 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 }
 .contact__mail:hover { color: var(--rosa); background-size: 100% 2px; }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.contact__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--photo-w);
+  gap: clamp(28px, 5cqi, 64px); align-items: end;
+}
+/* E-mail inteiro numa linha: o tamanho acompanha a largura da coluna. */
+.contact__text { container-type: inline-size; min-width: 0; }
+.contact__text .contact__mail { white-space: nowrap; font-size: min(clamp(1.6rem, 0.6rem + 3.4vw, 3.6rem), 7.4cqi); }
+@container contato (max-width: 639px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__photo { width: min(100%, 260px); }
+}
 .contact__status { min-height: 1.6em; margin-top: 12px; font: 400 var(--s-1) var(--f-mono); color: var(--ok); }
 
 .foot {

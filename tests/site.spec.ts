@@ -85,3 +85,24 @@ test('painel de calibração abre e fecha', async ({ page }) => {
   await page.locator('.calib__close').click();
   await expect(page.locator('.calib')).toBeHidden();
 });
+
+test('hero: retrato ao lado do texto quando cabe, acima dele quando não', async ({ page }) => {
+  await page.goto('./');
+  const vh = page.viewportSize()!.height;
+  const r = await page.evaluate(() => {
+    const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const hero = box('.hero'), photo = box('.hero__photo .photo__frame'), lede = box('.hero__lede');
+    return { heroW: hero.width, photo: { top: photo.top, bottom: photo.bottom, left: photo.left, w: photo.width, h: photo.height }, lede: { top: lede.top, left: lede.left, right: lede.right } };
+  });
+  if (r.heroW >= 640) {
+    // Lado a lado: foto à direita do texto (retrato quadrado) e o texto começa na primeira tela.
+    expect(r.photo.left).toBeGreaterThanOrEqual(r.lede.right);
+    expect(Math.abs(r.photo.h - r.photo.w)).toBeLessThanOrEqual(2);
+    expect(r.lede.top).toBeLessThan(vh);
+  } else {
+    // Estreito: quadrado acima do texto, sem passar de ~40% da tela.
+    expect(r.photo.bottom).toBeLessThanOrEqual(r.lede.top);
+    expect(Math.abs(r.photo.h - r.photo.w)).toBeLessThanOrEqual(2);
+    expect(r.photo.h).toBeLessThanOrEqual(vh * 0.4);
+  }
+});
