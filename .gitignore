@@ -26,3 +26,6 @@ pnpm-debug.log*
 # testes
 test-results/
 playwright-report/
+
+# Metadados do Windows ao copiar arquivos baixados para o WSL
+*:Zone.Identifier

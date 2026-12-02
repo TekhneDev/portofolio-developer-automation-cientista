@@ -28,8 +28,11 @@ Para testar no celular, na mesma rede Wi-Fi: `npm run dev -- --host` e abra o en
 | Depoimentos de clientes e colegas | `src/content/depoimentos.yaml` |
 | Perfil, contato, competências, lab, publicações, prêmios, CLT/PJ, FAQ | `src/data/site.ts` |
 | Currículo em PDF | `public/curriculo-carla-braga.pdf` |
+| Fotos (originais; a versão tratada é gerada sozinha) | `src/assets/fotos/originais/` |
 
 Procure por `[EDITAR]`. Os campos são validados no build: se faltar algo obrigatório, o build avisa qual arquivo e qual campo.
+
+**Fotos:** coloque a original em `src/assets/fotos/originais/` (jpg, png, webp, tiff ou heic). Ao rodar `npm run dev` ou `npm run build`, `tools/tratar-fotos.mjs` gera a versão tratada em `src/assets/fotos/<nome>.jpg` (cor sRGB, níveis e exposição pelo histograma, nitidez fina, sem metadados/GPS). Para tratar na hora: `npm run fotos`. Para refazer todas: `npm run fotos -- --force`.
 
 **Novo projeto:** copie um `.mdx` de `src/content/projetos/`, troque o nome do arquivo (ele vira a URL) e edite.
 

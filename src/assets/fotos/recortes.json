@@ -1,0 +1,15 @@
+{
+  "_como_usar": "Recorte opcional por foto, aplicado na ORIGINAL antes do tratamento. x, y = canto superior esquerdo; largura, altura = tamanho. Tudo em fração da foto (0 a 1). Foto sem entrada aqui sai inteira.",
+  "carla-retrato.jpeg": {
+    "x": 0.0179,
+    "y": 0.2044,
+    "largura": 0.9382,
+    "altura": 0.7036
+  },
+  "carla-jaqueta.jpeg": {
+    "x": 0.1459,
+    "y": 0.3661,
+    "largura": 0.8422,
+    "altura": 0.5362
+  }
+}
