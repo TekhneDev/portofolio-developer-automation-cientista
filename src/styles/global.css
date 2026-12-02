@@ -456,6 +456,8 @@ main:focus { outline: none; }
   color: var(--muted);
 }
 .photo__idx { color: var(--neon); }
+.photo__cap { align-items: baseline; }
+.photo__cap > span:last-child:not(.photo__idx) { text-align: right; }   /* legenda longa quebra alinhada à direita */
 :root[data-theme="light"] .photo__idx { color: var(--roxo); }
 
 /* Entrada do hero: feita pelo GSAP em scripts/motion.ts (SplitText). */
@@ -1043,7 +1045,7 @@ mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
 }
 /* E-mail inteiro numa linha: o tamanho acompanha a largura da coluna. */
 .contact__text { container-type: inline-size; min-width: 0; }
-.contact__text .contact__mail { white-space: nowrap; font-size: min(clamp(1.6rem, 0.6rem + 3.4vw, 3.6rem), 7.4cqi); }
+.contact__text .contact__mail { white-space: nowrap; font-size: min(clamp(1.6rem, 0.6rem + 3.4vw, 3.6rem), 6.9cqi); }
 @container contato (max-width: 639px) {
   .contact__grid { grid-template-columns: 1fr; }
   .contact__photo { width: min(100%, 260px); }
