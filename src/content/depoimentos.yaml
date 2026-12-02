@@ -16,6 +16,10 @@
 # Recomendações recebidas no LinkedIn (copiadas do perfil, mai. 2026).
 # Para adicionar uma nova: copie o texto em LinkedIn → Recomendações → Recebidas.
 # Dica: se o texto tiver ": " (dois-pontos seguido de espaço), coloque-o entre aspas.
+# Texto com vários parágrafos: use "quote: |", recue o texto e separe os
+# parágrafos com uma linha em branco (como na recomendação do G. J. Oliveira).
+# Destaque: envolva o trecho de alto impacto com ==assim== (o texto não muda;
+# no site ele ganha gradiente e entra na lista "Em destaque").
 - id: colega-gj-oliveira
   group: colega
   order: 1
@@ -23,7 +27,12 @@
   role: Web Software Developer
   org: Consórcio Concremat–Hwater
   context: Recomendação no LinkedIn · mai. 2026
-  quote: Tive a oportunidade de trabalhar com Carla Braga no contexto do consórcio entre Concremat e Hwater, e posso destacar sua competência, comprometimento e excelente postura profissional no dia a dia das atividades.
+  quote: |
+    Tive a oportunidade de trabalhar com Carla Braga no contexto do consórcio entre Concremat e Hwater, e posso destacar sua competência, comprometimento e ==excelente postura profissional== no dia a dia das atividades.
+
+    Carla demonstra ==grande responsabilidade== na condução das demandas, organização e capacidade de adaptação aos desafios do ambiente corporativo, contribuindo de forma colaborativa e eficiente para o andamento dos projetos e entregas da equipe. Além de suas ==sólidas competências na área de ciência de dados==, destaca-se pelo domínio de ferramentas e tecnologias como Python, Power BI e Excel, atuando com análise e visualização de dados, automação de processos e geração de insights estratégicos orientados a dados, sempre com ==comunicação clara, proatividade e dedicação== na busca por soluções com qualidade e assertividade.
+
+    Outro ponto que considero extremamente valioso é seu ==lado humano e colaborativo==. Quando entrei na equipe, Carla foi uma das pessoas que mais me ajudou no processo de adaptação, sempre demonstrando ==paciência, empatia e disposição para compartilhar conhecimento==. Sua capacidade de trabalhar em grupo, apoiar os colegas e criar um ambiente profissional mais acolhedor faz toda a diferença no dia a dia.
 
 - id: colega-wellington-barros
   group: colega
@@ -31,4 +40,4 @@
   name: Wellington Saraiva Barros
   role: Analista de Dados · Engenharia de Dados
   context: Recomendação no LinkedIn · mai. 2026
-  quote: "Recomendo a Carla Braga com total convicção da sua competência. Ela é uma profissional com um olhar extremamente afiado para a captação de insights e geração de valor de negócio. A Carla possui uma habilidade incrível de extrair informações relevantes de volumes de dados complexos e estruturar ecossistemas de Business Intelligence. Além disso, seu domínio em Data Storytelling é fenomenal: ela tem o dom de traduzir métricas técnicas em narrativas claras, dando pleno suporte à tomada de decisão estratégica, se mostrando uma profissional indispensável em qualquer equipe de dados."
+  quote: "Recomendo a Carla Braga com ==total convicção== da sua competência. Ela é uma profissional com um ==olhar extremamente afiado== para a captação de insights e ==geração de valor de negócio==. A Carla possui uma habilidade incrível de extrair informações relevantes de volumes de dados complexos e estruturar ==ecossistemas de Business Intelligence==. Além disso, seu domínio em ==Data Storytelling é fenomenal==: ela tem o dom de traduzir métricas técnicas em narrativas claras, dando pleno suporte à tomada de decisão estratégica, se mostrando uma profissional ==indispensável em qualquer equipe de dados==."
