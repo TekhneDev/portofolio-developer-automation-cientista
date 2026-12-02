@@ -2,10 +2,14 @@
 /* Contact.astro — 08 · Contato: e-mail grande, copiar e WhatsApp com mensagem pronta. */
 import { profile } from '../../data/site';
 import SectionHead from '../ui/SectionHead.astro';
+import Photo from '../ui/Photo.astro';
+import jaqueta from '../../assets/fotos/carla-jaqueta.jpg';
 const whats = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(profile.whatsappMsg)}`;
 ---
 <section class="sec contact" id="contato" aria-labelledby="h-contato" data-morph="3">
   <SectionHead n="08" id="h-contato" title="Contato" />
+  <div class="contact__grid">
+  <div class="contact__text">
   <p class="contact__lead">Tem uma vaga ou um projeto? Mande o contexto e o prazo. Respondo em até um dia útil.</p>
   <a class="contact__mail" href={`mailto:${profile.email}`} data-magnetic>{profile.email}</a>
   <div class="contact__actions">
@@ -13,4 +17,15 @@ const whats = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(profi
     {profile.whatsapp && <a class="btn btn--solid" href={whats} target="_blank" rel="noopener" data-magnetic>Conversar no WhatsApp</a>}
   </div>
   <p class="contact__status" aria-live="polite"></p>
+  </div>
+  <Photo
+    class="contact__photo"
+    src={jaqueta}
+    alt="Carla Braga de jaqueta jeans, diante de um quadro com flores amarelas"
+    ratio="311/352" focus="50% 50%"
+    narrow={{ ratio: '311/352' }}
+    index="03/03" caption="Até breve"
+    sizes="(min-width: 700px) 300px, 260px"
+  />
+  </div>
 </section>

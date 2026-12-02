@@ -8,12 +8,16 @@
 import { profile, skills } from '../../data/site';
 import { url } from '../../lib/utils';
 import Tags from '../ui/Tags.astro';
+import Photo from '../ui/Photo.astro';
+import retrato from '../../assets/fotos/carla-retrato.jpg';
 ---
 <section class="sec hero" id="sobre" aria-labelledby="h-sobre" data-morph="0">
   <p class="eyebrow">Oi, eu sou</p>
   <h1 class="hero__name" id="h-sobre" data-split="chars">
     <span>Carla</span><span>Braga</span>
   </h1>
+  <div class="hero__grid">
+  <div class="hero__body">
   <p class="hero__lede">{profile.lede}</p>
 
   <dl class="avail">
@@ -28,6 +32,18 @@ import Tags from '../ui/Tags.astro';
   <div class="hero__cta">
     <a class="btn btn--solid" href="#projetos" data-magnetic>Ver projetos</a>
     <a class="btn" href={url(profile.cv)} data-astro-prefetch="false" download data-magnetic>Baixar currículo (PDF)</a>
+  </div>
+  </div>
+
+  <Photo
+    class="hero__photo hero__photo--quadrado"
+    src={retrato}
+    alt="Carla Braga, de óculos e blusa clara, diante de uma parede de madeira escura"
+    ratio="1/1" focus="50% 50%"
+    narrow={{ ratio: '1/1' }}
+    index="01/03" caption="Brasília, DF" eager
+    sizes="(min-width: 700px) 300px, 280px"
+  />
   </div>
 
   <h2 class="sec__label">Competências</h2>

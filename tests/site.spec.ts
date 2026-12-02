@@ -3,11 +3,27 @@
    ========================================================================= */
 import { test, expect, type Page } from '@playwright/test';
 
-/** Coleta erros de JavaScript da página (falha o teste se houver). */
+/**
+ * Coleta erros da página (falha o teste se houver):
+ * - qualquer erro de JavaScript ou console.error;
+ * - qualquer recurso DO PRÓPRIO SITE que responda 4xx/5xx.
+ * Falhas de serviços externos (API e imagens do GitHub) NÃO contam: o site
+ * trata isso de propósito (fica o dado do build) e o limite de taxa da API
+ * do GitHub (403) é comum em IPs compartilhados, como o do CI.
+ * O navegador loga "Failed to load resource" sem a URL; por isso esse tipo
+ * é decidido pelo evento `response`, que tem a URL.
+ */
 function trackErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text());
+  });
+  page.on('response', (r) => {
+    if (r.status() >= 400 && new URL(r.url()).origin === new URL(page.url() || r.url()).origin) {
+      errors.push(`${r.status()} ${r.url()}`);
+    }
+  });
   return errors;
 }
 
@@ -84,4 +100,25 @@ test('painel de calibração abre e fecha', async ({ page }) => {
   await expect(page.locator('.calib')).toBeVisible();
   await page.locator('.calib__close').click();
   await expect(page.locator('.calib')).toBeHidden();
+});
+
+test('hero: retrato ao lado do texto quando cabe, acima dele quando não', async ({ page }) => {
+  await page.goto('./');
+  const vh = page.viewportSize()!.height;
+  const r = await page.evaluate(() => {
+    const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+    const hero = box('.hero'), photo = box('.hero__photo .photo__frame'), lede = box('.hero__lede');
+    return { heroW: hero.width, photo: { top: photo.top, bottom: photo.bottom, left: photo.left, w: photo.width, h: photo.height }, lede: { top: lede.top, left: lede.left, right: lede.right } };
+  });
+  if (r.heroW >= 640) {
+    // Lado a lado: foto à direita do texto (retrato quadrado) e o texto começa na primeira tela.
+    expect(r.photo.left).toBeGreaterThanOrEqual(r.lede.right);
+    expect(Math.abs(r.photo.h - r.photo.w)).toBeLessThanOrEqual(2);
+    expect(r.lede.top).toBeLessThan(vh);
+  } else {
+    // Estreito: quadrado acima do texto, sem passar de ~40% da tela.
+    expect(r.photo.bottom).toBeLessThanOrEqual(r.lede.top);
+    expect(Math.abs(r.photo.h - r.photo.w)).toBeLessThanOrEqual(2);
+    expect(r.photo.h).toBeLessThanOrEqual(vh * 0.4);
+  }
 });
