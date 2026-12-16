@@ -849,9 +849,12 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .tl {
   display: grid; grid-template-columns: 15ch 1fr auto; gap: 8px 28px;
   padding: 24px 0; border-top: 1px solid var(--line);
-  animation: tl-in 0.5s var(--ease);
 }
 .tl[hidden] { display: none; }
+/* Entrada suave só quando o FILTRO reexibe um item. Nunca no carregamento:
+   lá quem anima é o GSAP (motion.ts), e as duas juntas já deixaram a
+   descrição invisível. */
+.timeline[data-filtered] .tl { animation: tl-in 0.5s var(--ease); }
 @keyframes tl-in { from { opacity: 0; transform: translateY(8px); } }
 .tl__period { font: 400 var(--s-1)/1.9 var(--f-mono); color: var(--muted); }
 .tl__body { display: grid; gap: 10px; }
