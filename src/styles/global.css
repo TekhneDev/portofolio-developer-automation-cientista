@@ -353,6 +353,8 @@ kbd {
 .soc--side .soc__name { font-size: 0.75rem; letter-spacing: 0; }
 
 /* Contato: cartões com logo, nome, @ e seta. */
+.contact__notice { margin-top: 20px; max-width: 64ch; padding-left: 12px; border-left: 2px solid var(--muted); font: 400 var(--s-1)/1.6 var(--f-mono); color: var(--muted); }
+.contact__notice strong { color: var(--ink); font-weight: 600; }
 .contact__kicker { margin-top: 32px; font: 500 var(--s-1) var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .soc--contact { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
 .soc--contact li { container-type: inline-size; min-width: 0; }
