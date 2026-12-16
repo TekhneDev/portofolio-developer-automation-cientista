@@ -145,7 +145,7 @@ function setupPrefs(signal: AbortSignal) {
 
   // Ligar toca a decolagem; desligar, o "pff" do motor cortado.
   btn('sound').addEventListener('click', () => {
-    sound.setOn(!sound.isOn());
+    sound.press();
     syncSound();
   }, { signal });
 

@@ -237,6 +237,23 @@ export const sound = {
     }
   },
 
+  /** Clique no botão "Som". Se for o primeiro gesto da visita (som ligado por
+      padrão, mas ainda mudo pelo bloqueio do navegador), ele liga o áudio com a
+      decolagem em vez de desligar. Depois disso, alterna normalmente. */
+  press() {
+    if (S.on && gestureOnSoundBtn) {
+      gestureOnSoundBtn = false;
+      if (!greeted && wake()) {
+        greeted = true;
+        launch(S.ctx!, S.master!, S.noise!);
+        S.launchUntil = S.ctx!.currentTime + 2.2;
+      }
+      return;
+    }
+    gestureOnSoundBtn = false;
+    sound.setOn(!S.on);
+  },
+
   /** Bipe de interface. */
   blip(freq = 660) {
     if (!S.on || !wake()) return;
@@ -293,8 +310,13 @@ startScrollLoop();
    e toca a decolagem uma vez. Os ouvintes saem assim que o áudio estiver rodando. */
 const gestures = ['pointerdown', 'pointerup', 'touchend', 'keydown'] as const;
 let greeted = false;
-const firstGesture = () => {
-  if (greeted || !S.on || !wake()) return;
+/** O gesto que acordou o áudio foi no próprio botão "Som"? Então aquele clique
+    não pode desligar o som (a pessoa clicou para ouvir). Ver `sound.press`. */
+let gestureOnSoundBtn = false;
+const firstGesture = (e: Event) => {
+  if (greeted || !S.on) return;
+  gestureOnSoundBtn = !!(e.target as Element | null)?.closest?.('[data-pref="sound"]');
+  if (!wake()) return;
   void S.ctx!.resume().then(() => {
     if (greeted || !S.on || S.ctx!.state !== 'running') return;
     greeted = true;
