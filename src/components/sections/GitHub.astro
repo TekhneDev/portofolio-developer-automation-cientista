@@ -10,9 +10,12 @@ import { githubExtras } from '../../data/github-extras';
 import SectionHead from '../ui/SectionHead.astro';
 import RepoModal from '../ui/RepoModal.astro';
 
-/** Quantos repositórios aparecem em "Atividade recente" (grade 2×2). */
+/** Quantos repositórios aparecem em "Projetos em destaque" (grade 2×2). */
 const REPOS_SHOWN = 4;
-const gh = await getGithub(GITHUB_USER, REPOS_SHOWN);
+/** Fixados primeiro, nessa ordem: IA, dados, ML e automação. Repositório
+ *  privado não aparece (API pública); vaga sobrando = push mais recente. */
+const FEATURED = ['rag-leis', 'fraud-drift-fairness', 'semaforo-inteligente-fuzzy', 'portofolio-developer-automation-cientista'];
+const gh = await getGithub(GITHUB_USER, REPOS_SHOWN, FEATURED);
 const profileUrl = gh?.url ?? `https://github.com/${GITHUB_USER}`;
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -38,7 +41,7 @@ const fmtDate = (iso: string) =>
         <div><dt>Linguagens</dt><dd>{gh.languages.map((l) => l.name).join(' · ') || '—'}</dd></div>
       </dl>
 
-      <p class="sec__label">Atividade recente</p>
+      <p class="sec__label">Projetos em destaque · IA, dados e automação</p>
       <ul class="lab gh__repos" data-reveal-group>
         {gh.repos.map((r) => (
           <li>

@@ -133,11 +133,13 @@ const TTL = 10 * 60 * 1000;
 const cache = new Map<string, { at: number; data: Promise<GhData | null> }>();
 
 /** Repositórios próprios (sem forks nem o README de perfil), mais recentes primeiro. */
-export function getGithub(user = GITHUB_USER, limit = 6): Promise<GhData | null> {
-  const key = `${user}:${limit}`;
+/** `featured`: nomes de repositórios fixados primeiro, nessa ordem; o resto da
+ *  cota é completado pelos de push mais recente. */
+export function getGithub(user = GITHUB_USER, limit = 6, featured: string[] = []): Promise<GhData | null> {
+  const key = `${user}:${limit}:${featured.join(',')}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < TTL) return hit.data;
-  const data = fetchGithub(user, limit).then((d) => {
+  const data = fetchGithub(user, limit, featured).then((d) => {
     if (!d) cache.delete(key); // falhou: tenta de novo na próxima
     return d;
   });
@@ -145,7 +147,7 @@ export function getGithub(user = GITHUB_USER, limit = 6): Promise<GhData | null>
   return data;
 }
 
-async function fetchGithub(user: string, limit: number): Promise<GhData | null> {
+async function fetchGithub(user: string, limit: number, featured: string[] = []): Promise<GhData | null> {
   try {
     const [u, raw] = await Promise.all([
       get<any>(`/users/${user}`),
@@ -156,7 +158,9 @@ async function fetchGithub(user: string, limit: number): Promise<GhData | null> 
     const langCount = new Map<string, number>();
     for (const r of own) if (r.language) langCount.set(r.language, (langCount.get(r.language) ?? 0) + 1);
 
-    const repos = await Promise.all(own.slice(0, limit).map(async (r): Promise<GhRepo> => {
+    const rank = (r: any) => { const i = featured.indexOf(r.name); return i < 0 ? featured.length : i; };
+    const picked = [...own].sort((a, b) => rank(a) - rank(b)).slice(0, limit);   // sort estável: resto segue por push
+    const repos = await Promise.all(picked.map(async (r): Promise<GhRepo> => {
       const [langs, md] = await Promise.all([
         maybe(get<Record<string, number>>(`/repos/${user}/${r.name}/languages`), {}),
         maybe(getReadme(user, r.name), ''),
