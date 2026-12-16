@@ -1,7 +1,8 @@
 /* =========================================================================
    sound.ts — som do site: motor de foguete + bipes (Web Audio, sem arquivos)
    -------------------------------------------------------------------------
-   Desligado por padrão; o botão "Som" (ui.ts) liga/desliga e lembra a escolha.
+   Ligado por padrão; o botão "Som" (ui.ts) liga/desliga e lembra a escolha
+   (quem desligou continua com ele desligado nas próximas visitas).
 
    - Motor: ronco de ruído "marrom" (grave) + oscilador grave com tremulação
      + chiado de fogo. A intensidade `thrust` (0–1) abre o filtro, sobe o
@@ -15,8 +16,8 @@
 
    Segurança de ouvido: volume baixo, limitador (compressor) na saída,
    rampas suaves (sem estalos), pausa com a aba escondida.
-   O navegador só libera áudio depois de um gesto (clique/tecla): se o som
-   ficou ligado da visita anterior, ele "acorda" no primeiro clique.
+   O navegador só libera áudio depois de um gesto (clique, toque ou tecla):
+   com o som ligado, ele "acorda" no primeiro gesto com a decolagem.
 
    As vozes são funções puras de (ctx, destino, tempo) para poderem ser
    renderizadas offline nos testes/medições.
@@ -193,7 +194,7 @@ const store = {
 };
 
 const S: SoundState = (window.__cbSound ??= {
-  on: store.get('cb-sound') === 'on',
+  on: store.get('cb-sound') !== 'off',
   cursorThrust: 0, lastCursorAt: 0, idleSince: 0, lastIgnition: 0, launchUntil: 0,
 });
 
@@ -221,6 +222,7 @@ export const sound = {
     if (on) startScrollLoop();
     if (on) {
       if (!wake()) return;
+      greeted = true;
       launch(S.ctx!, S.master!, S.noise!);
       S.launchUntil = S.ctx!.currentTime + 2.2;
     } else if (S.ctx) {
@@ -281,10 +283,22 @@ function startScrollLoop() {
 }
 startScrollLoop();
 
-/* Som ficou ligado da visita anterior: acorda no primeiro gesto (sem decolagem). */
-const firstGesture = () => { if (S.on) wake(); };
-window.addEventListener('pointerdown', firstGesture, { once: true, capture: true });
-window.addEventListener('keydown', firstGesture, { once: true, capture: true });
+/* Som ligado (padrão): acorda no primeiro gesto que o navegador aceita como
+   ativação (mouse: pointerdown; toque: pointerup/touchend; teclado: keydown)
+   e toca a decolagem uma vez. Os ouvintes saem assim que o áudio estiver rodando. */
+const gestures = ['pointerdown', 'pointerup', 'touchend', 'keydown'] as const;
+let greeted = false;
+const firstGesture = () => {
+  if (greeted || !S.on || !wake()) return;
+  void S.ctx!.resume().then(() => {
+    if (greeted || !S.on || S.ctx!.state !== 'running') return;
+    greeted = true;
+    gestures.forEach((g) => window.removeEventListener(g, firstGesture, true));
+    launch(S.ctx!, S.master!, S.noise!);
+    S.launchUntil = S.ctx!.currentTime + 2.2;
+  }).catch(() => { /* ainda sem ativação: tenta no próximo gesto */ });
+};
+gestures.forEach((g) => window.addEventListener(g, firstGesture, { capture: true, passive: true }));
 
 /* Aba escondida: silencia e pausa; voltou: retoma se estiver ligado. */
 document.addEventListener('visibilitychange', () => {

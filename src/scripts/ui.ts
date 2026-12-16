@@ -27,7 +27,7 @@ const store = {
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sem storage */ } },
 };
 
-/* ---------- Som: motor de foguete + bipes (scripts/sound.ts), desligado por padrão ---------- */
+/* ---------- Som: motor de foguete + bipes (scripts/sound.ts), ligado por padrão ---------- */
 export const blip = (freq = 660) => sound.blip(freq);
 
 /* =========================================================================
