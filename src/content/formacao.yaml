@@ -1,8 +1,17 @@
 # =========================================================================
 # Formação acadêmica — mais recente primeiro (campo `order`).
 # status: concluido | andamento
-# Fonte: currículo (public/curriculo-carla-braga.pdf).
+# Fonte: currículo (public/curriculo-carla-braga.pdf) e LinkedIn (pós Estácio, mai/2026 – mai/2027).
 # =========================================================================
+- id: pos-estacio-docencia
+  order: 0
+  level: Pós-graduação Lato Sensu
+  course: Docência e Gestão do Ensino Superior
+  org: Estácio
+  period: 2026 — 2027
+  status: andamento
+  tags: [Docência, Gestão do ensino superior]
+
 - id: mba-ia
   order: 1
   level: MBA
