@@ -9,7 +9,7 @@
   period: 03/2026 — atual
   role: Cientista de Dados
   org: CONCREMAT (consórcio com a HWater) · Brasília
-  text: "Machine learning, estatística e automação aplicados a saneamento para a CAESB. Qualidade de dados: auditoria da base legada do LIMS (2,79 mi de linhas), com checagem de chaves, duplicidades e regras de validação antes de qualquer uso, pipelines ETL idempotentes com linhagem auditável e dicionário de dados para cada painel da PGOQ Labs. Relatórios: produção e entrega automatizadas dos relatórios regulatórios em DOCX e PDF (PGOQ Reports), com índices validados por teste de regressão em pytest. Modelos: gêmeo digital para manutenção preditiva de bombas e modelagem hidráulica com o HidroFlux. Fiscalização de obras: redesenho do fluxo de aprovação de relatórios em SharePoint e Power Automate, com aprovador definido por chave do nome do arquivo, gatilho sem execução em laço, lembrete de prazo e testes de aceite ponta a ponta. Também desenvolvo os painéis executivos financeiros, com cada indicador validado antes da publicação, e o painel EVM de uma obra de infraestrutura no Peru."
+  text: "Machine learning, estatística e automação aplicados ao saneamento, para a CAESB. Qualidade de dados: auditoria da base legada do LIMS (2,79 mi de linhas), com checagem de chaves, duplicidades e regras de validação antes de qualquer uso, pipelines ETL idempotentes com linhagem auditável e dicionário de dados para cada painel da PGOQ Labs. Relatórios: produção e entrega automatizadas dos relatórios regulatórios em DOCX e PDF (PGOQ Reports), com índices validados por teste de regressão em pytest. Modelos: gêmeo digital para manutenção preditiva de bombas e modelagem hidráulica com o HidroFlux. Fiscalização de obras: redesenho do fluxo de aprovação de relatórios em SharePoint e Power Automate, com aprovador definido por chave do nome do arquivo, gatilho sem execução em laço, lembrete de prazo e testes de aceite ponta a ponta. Também desenvolvo os painéis executivos financeiros, com cada indicador validado antes da publicação, e o painel EVM de uma obra de infraestrutura no Peru."
   tags: [Python, pytest, Power Automate, SharePoint, SQL Server, Power BI, LightGBM, FastAPI]
 
 - id: ebserh
@@ -27,5 +27,5 @@
   period: 2022 — 2023
   role: Estagiária em Suporte
   org: Instituto Superior CONAMAD · Brasília
-  text: Atendimento a chamados de alunos, colaboradores e comunidade externa, coordenação de backups de arquivos e aulas via OneDrive e SharePoint, e configuração e manutenção de computadores, impressoras, switches e periféricos.
+  text: Atendimento a chamados de alunos, colaboradores e da comunidade externa, coordenação de backups de arquivos e aulas via OneDrive e SharePoint, e configuração e manutenção de computadores, impressoras, switches e periféricos.
   tags: [Azure, SharePoint, OneDrive, Redes, Infraestrutura]

@@ -857,7 +857,17 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 .tl__body { display: grid; gap: 10px; }
 .tl__body h3 { font: 600 var(--s1)/1.3 var(--f-text); }
 .tl__org { color: var(--muted); font-weight: 400; }
-.tl__body p { color: var(--muted); max-width: 64ch; }
+/* Descrição legível sobre as partículas: texto mais claro e uma película do
+   fundo, quase invisível, só atrás do parágrafo (sem blur: não pesa no scroll). */
+.tl__body p {
+  max-width: 64ch;
+  color: color-mix(in oklab, var(--ink) 86%, var(--muted));
+  background: color-mix(in oklab, var(--bg) 68%, transparent);
+  padding: 10px 14px; margin-left: -14px;
+  border-radius: var(--radius);
+  text-shadow: 0 0 6px var(--bg);
+}
+@media (max-width: 699px) { .tl__body p { margin-left: 0; padding: 10px 12px; } }
 .tl__type { font: 500 0.72rem/2.4 var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; }
 .tl[data-type="dados"] .tl__type { color: var(--lilas); }
 .tl[data-type="suporte"] .tl__type { color: var(--ok); }

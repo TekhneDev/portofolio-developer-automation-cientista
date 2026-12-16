@@ -15,7 +15,7 @@ export const profile = {
     'Trabalho no ciclo completo de dados com foco em automação: antes de qualquer análise, audito e valido os dados recebidos ' +
     '(chaves, duplicidades, lacunas e consistência entre fontes) para garantir uma base confiável; documento cada tabela em ' +
     'dicionário de dados; e automatizo a produção e a entrega de relatórios e painéis, com testes de regressão e integração contínua. ' +
-    'No consórcio da CONCREMAT com a HWater, aplico machine learning e estatística a saneamento e engenharia, como manutenção ' +
+    'No consórcio da CONCREMAT com a HWater, aplico machine learning e estatística ao saneamento e à engenharia, como manutenção ' +
     'preditiva de bombas e detecção de degradação, e automatizo fluxos de aprovação com SharePoint e Power Automate. ' +
     'Como diferencial, desenvolvo aplicações completas para levar as análises ao usuário final.',
 
@@ -90,7 +90,7 @@ export const hiring = [
     for: 'Para empresas que querem uma cientista de dados dedicada ao time.',
     items: [
       'Dedicação integral ao produto e participação nos rituais do time',
-      'Responsabilidade de ponta a ponta: da tarefa ao deploy e monitoramento',
+      'Responsabilidade de ponta a ponta: da tarefa ao deploy e ao monitoramento',
       'Code review, testes automatizados e documentação técnica',
       'Comunicação clara com engenheiros, gestores e áreas não técnicas',
     ],
