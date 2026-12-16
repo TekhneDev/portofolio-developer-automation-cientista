@@ -9,14 +9,14 @@
 export const profile = {
   name: 'Carla Braga',
   role: 'Cientista de Dados',
-  tagline: 'Machine learning, estatística e automação de dados para problemas reais de engenharia.',
+  tagline: 'Dados auditados, automação e machine learning para problemas reais de engenharia.',
   lede:
-    'Cientista de dados, fluente em inglês, com MBA em Inteligência Artificial, Data Science e Big Data pela PUC-RS e experiência no ciclo ' +
-    'completo de dados, da auditoria de bases legadas ao modelo em produção, com foco em automação: pipelines ETL idempotentes, ' +
-    'relatórios gerados de ponta a ponta, testes de regressão e integração contínua. No consórcio da ' +
-    'CONCREMAT com a HWater, aplico machine learning e estatística a saneamento e engenharia: ' +
-    'manutenção preditiva de bombas, detecção de degradação, séries temporais e redes em grafos, e automatizo ' +
-    'fluxos de aprovação com SharePoint e Power Automate. ' +
+    'Cientista de dados, fluente em inglês, com MBA em Inteligência Artificial, Data Science e Big Data pela PUC-RS. ' +
+    'Trabalho no ciclo completo de dados com foco em automação: antes de qualquer análise, audito e valido os dados recebidos ' +
+    '(chaves, duplicidades, lacunas e consistência entre fontes) para garantir uma base confiável; documento cada tabela em ' +
+    'dicionário de dados; e automatizo a produção e a entrega de relatórios e painéis, com testes de regressão e integração contínua. ' +
+    'No consórcio da CONCREMAT com a HWater, aplico machine learning e estatística a saneamento e engenharia, como manutenção ' +
+    'preditiva de bombas e detecção de degradação, e automatizo fluxos de aprovação com SharePoint e Power Automate. ' +
     'Como diferencial, desenvolvo aplicações completas para levar as análises ao usuário final.',
 
   availability: [
