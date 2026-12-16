@@ -215,9 +215,9 @@ kbd {
 /* ---------- Shell: desktop (≥1100) ---------- */
 .shell {
   display: grid;
-  grid-template-columns: minmax(260px, 30%) 1fr;
-  gap: clamp(32px, 5vw, 96px);
-  max-width: 1480px;
+  grid-template-columns: minmax(16.25rem, 30%) 1fr;
+  gap: clamp(32px, 5vw, 6rem);
+  max-width: 92.5rem;                    /* 1480 px; em rem para escalar em monitores */
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
@@ -380,7 +380,7 @@ kbd {
 .soc__go { margin-left: auto; color: var(--brand); font-size: var(--s1); transition: transform 0.35s var(--spring); }
 @media (hover: hover) { .soc__link:hover .soc__go { transform: translate(3px, -3px); } }
 
-main { padding: 64px 0 48px; min-width: 0; }
+main { padding: clamp(24px, 6svh, 4rem) 0 48px; min-width: 0; }   /* topo encolhe em notebook baixo */
 main:focus { outline: none; }
 
 /* ---------- Seções ---------- */
@@ -439,7 +439,9 @@ main:focus { outline: none; }
 .hero__name {
   display: flex; flex-direction: column;
   /* "BRAGA" + recuo ocupa ~5.6em: 17cqi garante que caiba na largura da coluna */
-  font: 900 min(var(--s-hero), 17cqi)/0.84 var(--f-display);
+  /* Limite pela altura também (15svh): em notebook baixo (1280×720, 1366×768)
+     o nome não engole a primeira tela e o texto + botões cabem nela. */
+  font: 900 min(var(--s-hero), 17cqi, 15svh)/0.84 var(--f-display);
   font-stretch: 125%;
   letter-spacing: -0.035em;
   text-transform: uppercase;
@@ -453,7 +455,8 @@ main:focus { outline: none; }
 }
 :root[data-theme="light"] .hero__name span:last-child { -webkit-text-stroke-color: var(--roxo); }
 
-.hero__lede { margin-top: 40px; max-width: 58ch; font-size: var(--s1); line-height: 1.55; }
+/* Texto acompanha a altura da tela (16 px em 720 de altura → --s1 em telas altas). */
+.hero__lede { margin-top: 40px; max-width: 58ch; font-size: clamp(1rem, 2.3svh, var(--s1)); line-height: 1.55; }
 
 .avail {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -464,22 +467,38 @@ main:focus { outline: none; }
 .avail dt { font: 500 0.72rem var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .avail dd { margin-top: 4px; display: flex; align-items: center; gap: 8px; font-size: var(--s-1); }
 
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(20px, 3.2svh, 32px); }
 
-/* Hero: texto + retrato (ver "Padrão de fotos" logo abaixo). */
+/* Hero: primeira tela (ver "Padrão de fotos" logo abaixo).
+   Largo (≥ 640 px de conteúdo): texto + botões à esquerda; foto e, embaixo
+   dela, a ficha de disponibilidade à direita. Assim os botões sobem para a
+   primeira tela e a coluna da foto não fica vazia.
+   Estreito: foto → texto → botões → ficha. */
 .hero__grid {
   display: grid; grid-template-columns: minmax(0, 1fr) var(--photo-w);
-  gap: clamp(28px, 5cqi, 64px); align-items: start;
-  margin-top: 40px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "body photo" "body avail";
+  column-gap: clamp(28px, 5cqi, 64px); row-gap: clamp(14px, 2.4svh, 24px);
+  align-items: start;
+  margin-top: clamp(20px, 4svh, 40px);
 }
+.hero__body { grid-area: body; }
+.hero__photo { grid-area: photo; margin-top: 6px; }
+.hero__grid .avail { grid-area: avail; margin-top: 0; grid-template-columns: 1fr; }
+.hero__grid .avail div { padding: 10px 14px; }
 .hero__grid .hero__lede { margin-top: 0; }
-.hero__grid .avail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hero__photo { margin-top: 6px; }
 @container hero (max-width: 639px) {
-  .hero__grid { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
-  .hero__photo { order: -1; margin-top: 0; }
-  /* Retrato quadrado: no estreito não ocupa a largura toda. */
-  .hero__photo--quadrado { width: min(100%, 280px, 36svh); }
+  .hero__grid {
+    grid-template-columns: 1fr; grid-template-rows: none;
+    grid-template-areas: "photo" "body" "avail";
+    row-gap: 28px; margin-top: 24px;
+  }
+  .hero__photo { margin-top: 0; }
+  .hero__grid .avail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__grid .avail div { padding: 14px 16px; }
+  /* Retrato quadrado: no estreito não ocupa a largura toda nem a primeira tela. */
+  .hero__photo--quadrado { width: min(100%, 260px, 30svh); }
+  .hero__lede { font-size: clamp(1rem, 0.94rem + 0.4vw, 1.1rem); }
 }
 
 /* ---------- Foto em moldura (components/ui/Photo.astro) ----------
@@ -494,7 +513,7 @@ main:focus { outline: none; }
    - Conteúdo < 640 px: coluna única e a foto usa o `narrow` do componente
      (faixa, ou o mesmo recorte vertical/quadrado em tamanho limitado), para
      não empurrar o texto para fora da primeira tela. */
-.hero, .contact { --photo-w: clamp(168px, 28cqi, 300px); }
+.hero, .contact { --photo-w: clamp(10.5rem, 28cqi, 18.75rem); }   /* 168–300 px; rem: escala em monitores */
 .hero { container-name: hero; }
 .contact { container: contato / inline-size; }
 .photo { --ratio: var(--r, 4/5); --focus: var(--f, 50% 40%); --zoom: var(--z, 1); margin: 0; display: grid; gap: 10px; }
@@ -1448,4 +1467,14 @@ mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
     scroll-behavior: auto !important;
   }
   .cursor { display: none; }
+}
+
+/* =========================================================================
+   Monitores grandes (> 1920 px): o site inteiro escala na proporção da tela.
+   Tudo que é em rem (fontes, largura máxima, foto) cresce junto: 2560 fica
+   igual ao 1920, só que maior, em vez de encolhido no centro com laterais vazias.
+   16 px em 1920 → ~21 px em 2560 → teto de 24 px (4K).
+   ========================================================================= */
+@media (min-width: 1921px) {
+  html { font-size: min(0.8334vw, 24px); }
 }

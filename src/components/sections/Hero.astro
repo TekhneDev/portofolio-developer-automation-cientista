@@ -20,15 +20,6 @@ import retrato from '../../assets/fotos/carla-retrato.jpg';
   <div class="hero__body">
   <p class="hero__lede">{profile.lede}</p>
 
-  <dl class="avail">
-    {profile.availability.map((a) => (
-      <div>
-        <dt>{a.label}</dt>
-        <dd>{a.live && <span class="led led--live"></span>}{a.value}</dd>
-      </div>
-    ))}
-  </dl>
-
   <div class="hero__cta">
     <a class="btn btn--solid" href="#projetos" data-magnetic>Ver projetos</a>
     <a class="btn" href={url(profile.cv)} data-astro-prefetch="false" download data-magnetic>Baixar currículo (PDF)</a>
@@ -44,6 +35,16 @@ import retrato from '../../assets/fotos/carla-retrato.jpg';
     index="01/03" caption="Brasília, DF" eager
     sizes="(min-width: 700px) 300px, 280px"
   />
+
+  <!-- Ficha de disponibilidade: embaixo da foto (largo) ou no fim (estreito). -->
+  <dl class="avail">
+    {profile.availability.map((a) => (
+      <div>
+        <dt>{a.label}</dt>
+        <dd>{a.live && <span class="led led--live"></span>}{a.value}</dd>
+      </div>
+    ))}
+  </dl>
   </div>
 
   <h2 class="sec__label">Competências</h2>
