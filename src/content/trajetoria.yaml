@@ -9,8 +9,8 @@
   period: 03/2026 — atual
   role: Cientista de Dados
   org: CONCREMAT (consórcio com a HWater) · Brasília
-  text: Machine learning e estatística aplicados a saneamento para a CAESB — gêmeo digital para manutenção preditiva de bombas, auditoria da base legada do LIMS, plataforma de BI PGOQ Labs, automação de relatórios regulatórios (PGOQ Reports) e modelagem hidráulica com o HidroFlux. Também desenvolvo os painéis executivos financeiros da unidade de negócio e o painel EVM de uma obra de infraestrutura no Peru.
-  tags: [Python, LightGBM, statsmodels, SQL Server, Power BI, FastAPI, Nuxt]
+  text: "Machine learning, estatística e automação aplicados a saneamento para a CAESB — gêmeo digital para manutenção preditiva de bombas, auditoria da base legada do LIMS (2,79 mi de linhas) com pipelines ETL idempotentes e linhagem auditável, automação de ponta a ponta dos relatórios regulatórios (PGOQ Reports), com índices validados por teste de regressão em pytest, e modelagem hidráulica com o HidroFlux. No apoio à fiscalização de obras, redesenhei o fluxo de aprovação de relatórios em SharePoint e Power Automate: roteamento do aprovador por chave extraída do nome do arquivo, gatilho condicionado contra execução em laço, lembrete do prazo do fiscal e roteiro de testes de aceite ponta a ponta. Também desenvolvo os painéis executivos financeiros, com validação automatizada de cada indicador antes da publicação, e o painel EVM de uma obra de infraestrutura no Peru."
+  tags: [Python, pytest, Power Automate, SharePoint, SQL Server, Power BI, LightGBM, FastAPI]
 
 - id: ebserh
   order: 2
