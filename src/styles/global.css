@@ -377,10 +377,6 @@ kbd {
 .soc--contact .soc__ico { width: 44px; height: 44px; }
 .soc--contact .soc__ico svg { width: 24px; height: 24px; }
 .soc--contact .soc__name { font: 800 var(--s1)/1.1 var(--f-display); font-stretch: 108%; letter-spacing: 0; }
-.soc--contact .soc__handle {
-  font: 400 clamp(0.66rem, 5.2cqi, 0.78rem) var(--f-mono); color: var(--muted);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
 .soc__go { margin-left: auto; color: var(--brand); font-size: var(--s1); transition: transform 0.35s var(--spring); }
 @media (hover: hover) { .soc__link:hover .soc__go { transform: translate(3px, -3px); } }
 
