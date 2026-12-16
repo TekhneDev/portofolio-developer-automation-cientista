@@ -50,7 +50,7 @@ test('alvos de toque têm pelo menos 44 px no celular', async ({ page }) => {
   test.skip(!isMobile(page), 'regra de toque vale para celular');
   await page.goto('./');
   const small = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>('.btn, .pref, .chip-btn, .menu-btn, .faq summary, .proj')]
+    [...document.querySelectorAll<HTMLElement>('.btn, .pref, .chip-btn, .menu-btn, .faq summary, .proj, .soc__link')]
       .filter((el) => el.offsetParent !== null)
       .map((el) => ({ el: el.className, h: el.getBoundingClientRect().height }))
       .filter((x) => x.h < 44));
@@ -90,6 +90,18 @@ test('abre a página de um projeto e volta', async ({ page }) => {
   await page.getByRole('link', { name: /Todos os projetos/ }).click();
   await expect(page.locator('#projetos')).toBeAttached();
   expect(errors).toEqual([]);
+});
+
+test('links de contato: logos na sidebar (numa linha) e cartões no Contato', async ({ page }) => {
+  await page.goto('./');
+  const hrefs = await page.locator('#contato .soc__link').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
+  expect(hrefs).toEqual(['https://github.com/TekhneDev', 'https://www.linkedin.com/in/carlamabraga/', 'mailto:tekhnedev@outlook.com']);
+  await expect(page.locator('#contato .soc__ico svg')).toHaveCount(3);
+  // Desktop: as 3 pílulas da sidebar ficam na mesma linha (não empurram a coluna para baixo).
+  if ((page.viewportSize()?.width ?? 0) >= 1100) {
+    const tops = await page.locator('.soc--side .soc__link').evaluateAll((els) => els.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(new Set(tops).size, 'pílulas numa linha só').toBe(1);
+  }
 });
 
 test('painel de calibração abre e fecha', async ({ page }) => {

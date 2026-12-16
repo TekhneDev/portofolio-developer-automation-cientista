@@ -33,9 +33,10 @@ export const profile = {
   repo: 'https://github.com/TekhneDev/portofolio-developer-automation-cientista',
 
   socials: [
-    { label: 'GitHub', href: 'https://github.com/TekhneDev' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/carlamabraga/' },
-    { label: 'E-mail', href: 'mailto:tekhnedev@outlook.com' },
+    // id escolhe o logo e a cor da marca (SocialLinks.astro); handle aparece no cartão do Contato.
+    { id: 'github', label: 'GitHub', handle: '@TekhneDev', href: 'https://github.com/TekhneDev' },
+    { id: 'linkedin', label: 'LinkedIn', handle: 'in/carlamabraga', href: 'https://www.linkedin.com/in/carlamabraga/' },
+    { id: 'email', label: 'E-mail', handle: 'tekhnedev@outlook.com', href: 'mailto:tekhnedev@outlook.com' },
   ],
 };
 

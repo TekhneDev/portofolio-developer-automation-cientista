@@ -10,6 +10,7 @@
    ========================================================================= */
 import { profile, nav } from '../data/site';
 import { url } from '../lib/utils';
+import SocialLinks from './ui/SocialLinks.astro';
 
 interface Props { isHome: boolean }
 const { isHome } = Astro.props;
@@ -49,10 +50,6 @@ const href = (id: string) => (isHome ? `#${id}` : `${url()}#${id}`);
       <button type="button" class="pref" data-pref="panel" aria-pressed="false">Calibrar <kbd>C</kbd></button>
     </div>
 
-    <ul class="socials">
-      {profile.socials.map((s) => (
-        <li><a href={s.href} {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{s.label}</a></li>
-      ))}
-    </ul>
+    <SocialLinks variant="side" />
   </nav>
 </header>

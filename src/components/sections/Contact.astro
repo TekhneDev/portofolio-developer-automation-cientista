@@ -1,8 +1,9 @@
 ---
-/* Contact.astro — 08 · Contato: e-mail grande, copiar e WhatsApp com mensagem pronta. */
+/* Contact.astro — 08 · Contato: e-mail grande, copiar WhatsApp com mensagem pronta e cartões das redes. */
 import { profile } from '../../data/site';
 import SectionHead from '../ui/SectionHead.astro';
 import Photo from '../ui/Photo.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
 import jaqueta from '../../assets/fotos/carla-jaqueta.jpg';
 const whats = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(profile.whatsappMsg)}`;
 ---
@@ -17,6 +18,8 @@ const whats = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(profi
     {profile.whatsapp && <a class="btn btn--solid" href={whats} target="_blank" rel="noopener" data-magnetic>Conversar no WhatsApp</a>}
   </div>
   <p class="contact__status" aria-live="polite"></p>
+  <p class="contact__kicker">Redes · links diretos</p>
+  <SocialLinks variant="contact" />
   </div>
   <Photo
     class="contact__photo"

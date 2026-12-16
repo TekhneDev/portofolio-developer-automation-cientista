@@ -284,13 +284,100 @@ kbd {
 .pref:active { transform: scale(0.94); }
 .pref[aria-pressed="true"] { color: var(--ink); border-color: var(--roxo); background: color-mix(in oklab, var(--roxo) 18%, transparent); }
 
-.socials { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.socials a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  font: 500 var(--s-1) var(--f-mono); color: var(--muted);
-  transition: color 0.2s;
+/* ---------- Links de contato (SocialLinks.astro) ----------
+   Cada marca na sua cor (--brand). O LED pisca de leve, um link por vez
+   (atraso --i), e o halo do logo pulsa junto: sinal de "clicável" discreto. */
+.soc__link[data-brand="github"]   { --brand: #F0F6FC; }
+.soc__link[data-brand="linkedin"] { --brand: #0A66C2; }
+.soc__link[data-brand="email"]    { --brand: #0078D4; }
+:root[data-theme="light"] .soc__link[data-brand="github"] { --brand: #181717; }
+
+.soc { display: flex; flex-wrap: wrap; gap: 8px; }
+.soc__link {
+  --tint: color-mix(in oklab, var(--brand) 16%, transparent);
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 6px 14px 6px 6px;
+  border: 1px solid color-mix(in oklab, var(--brand) 38%, var(--line));
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  color: var(--ink);
+  transition: border-color 0.25s, background-color 0.25s, box-shadow 0.35s var(--ease), transform 0.4s var(--spring);
 }
-.socials a:hover { color: var(--rosa); }
+.soc__link:active { transform: scale(0.96); }
+.soc__link:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.soc__ico {
+  position: relative; flex: none;
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: var(--radius);
+  background: var(--tint); color: var(--brand);
+}
+.soc__ico svg { width: 18px; height: 18px; }
+/* Halo: anel que expande e some, sincronizado com o LED. */
+.soc__ico::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 55%, transparent);
+  pointer-events: none;
+}
+.soc__led {
+  position: absolute; top: -3px; right: -3px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 8px var(--brand);
+}
+.soc__txt { display: grid; min-width: 0; }
+.soc__name { font: 500 var(--s-1) var(--f-mono); letter-spacing: 0.02em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .soc__led { animation: soc-led 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
+  .soc__ico::after { animation: soc-halo 3.6s ease-out infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
+}
+@keyframes soc-led {
+  0%, 40%, 100% { opacity: 0.35; transform: scale(0.85); }
+  12% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes soc-halo {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 55%, transparent); }
+  30%, 100% { box-shadow: 0 0 0 9px color-mix(in oklab, var(--brand) 0%, transparent); }
+}
+@media (hover: hover) {
+  .soc__link:hover {
+    border-color: var(--brand);
+    background: var(--tint);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand) 30%, transparent), 0 8px 28px -10px var(--brand);
+  }
+}
+
+/* Sidebar: pílulas compactas lado a lado (as 3 cabem numa linha a partir de ~290 px,
+   a coluna mais estreita é 304 px em 1100). */
+.soc--side { gap: 6px; }
+.soc--side .soc__link { gap: 7px; min-height: 40px; padding: 4px 9px 4px 4px; }
+.soc--side .soc__ico { width: 28px; height: 28px; }
+.soc--side .soc__ico svg { width: 16px; height: 16px; }
+.soc--side .soc__name { font-size: 0.75rem; letter-spacing: 0; }
+
+/* Contato: cartões com logo, nome, @ e seta. 3 colunas se a coluna de texto couber. */
+.contact__kicker { margin-top: 32px; font: 500 var(--s-1) var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.soc--contact { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+.soc--contact li { container-type: inline-size; min-width: 0; }
+/* Coluna de texto larga: 3 cartões verticais (logo e seta em cima, nome e @ embaixo). */
+@container contato-txt (min-width: 520px) {
+  .soc--contact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .soc--contact .soc__link { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico go" "txt txt"; row-gap: 14px; height: 100%; padding: 12px; }
+  .soc--contact .soc__ico { grid-area: ico; }
+  .soc--contact .soc__go { grid-area: go; align-self: start; justify-self: end; }
+  .soc--contact .soc__txt { grid-area: txt; }
+}
+.soc--contact .soc__link { min-height: 64px; padding: 10px 14px 10px 10px; gap: 12px; }
+.soc--contact .soc__ico { width: 44px; height: 44px; }
+.soc--contact .soc__ico svg { width: 24px; height: 24px; }
+.soc--contact .soc__name { font: 800 var(--s1)/1.1 var(--f-display); font-stretch: 108%; letter-spacing: 0; }
+.soc--contact .soc__handle {
+  font: 400 clamp(0.68rem, 6.4cqi, 0.84rem) var(--f-mono); color: var(--muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.soc__go { margin-left: auto; color: var(--brand); font-size: var(--s1); transition: transform 0.35s var(--spring); }
+@media (hover: hover) { .soc__link:hover .soc__go { transform: translate(3px, -3px); } }
 
 main { padding: 64px 0 48px; min-width: 0; }
 main:focus { outline: none; }
@@ -1044,7 +1131,7 @@ mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
   gap: clamp(28px, 5cqi, 64px); align-items: end;
 }
 /* E-mail inteiro numa linha: o tamanho acompanha a largura da coluna. */
-.contact__text { container-type: inline-size; min-width: 0; }
+.contact__text { container: contato-txt / inline-size; min-width: 0; }
 .contact__text .contact__mail { white-space: nowrap; font-size: min(clamp(1.6rem, 0.6rem + 3.4vw, 3.6rem), 6.9cqi); }
 @container contato (max-width: 639px) {
   .contact__grid { grid-template-columns: 1fr; }
@@ -1195,7 +1282,7 @@ mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
   .nav__list a { gap: 6px; }
   .nav__bar { display: none; }
   .nav__list a[aria-current] .nav__t { box-shadow: inset 0 -1px var(--neon); }
-  .socials { display: none; }
+  .soc--side { display: none; }
   .prefs { flex-wrap: nowrap; }
   .pref { padding: 6px 8px; }
 
@@ -1270,7 +1357,8 @@ mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
 
   .prefs { flex-wrap: wrap; }
   .pref { min-height: 44px; padding: 8px 12px; }
-  .socials { display: flex; }
+  .soc--side { display: flex; }
+  .soc--side .soc__link { min-height: 44px; }
 
   main { padding-top: 40px; }
   .hero__name span:last-child { padding-left: 0.25em; -webkit-text-stroke-width: 1px; }
