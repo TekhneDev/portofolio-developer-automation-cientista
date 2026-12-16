@@ -84,6 +84,7 @@ if (finePointer && !reduce) {
    Por página
    ========================================================================= */
 let ctx: gsap.Context | null = null;
+let stopWatchdog: (() => void) | null = null;
 const splits: SplitText[] = [];
 
 // Pedido para rolar até um ponto (ex.: destaque dos depoimentos → trecho no contexto).
@@ -97,7 +98,8 @@ window.addEventListener(EVT.scrollTo, (e) => {
 window.addEventListener(EVT.layout, () => ScrollTrigger.refresh());
 
 document.addEventListener('astro:before-swap', () => {
-  ctx?.revert();
+  stopWatchdog?.(); stopWatchdog = null;
+  ctx?.revert(); ctx = null;
   splits.splice(0).forEach((s) => s.revert());
 });
 
@@ -107,6 +109,8 @@ document.addEventListener('astro:page-load', () => {
   if (reduce) return;
 
   lenis?.resize();
+  ctx?.revert();          // nunca empilhar dois conjuntos de animações nos mesmos elementos
+  stopWatchdog?.();
   ctx = gsap.context(() => {
     heroIntro();
     sectionTitles();
@@ -116,6 +120,7 @@ document.addEventListener('astro:page-load', () => {
     timelineLine();
     if (finePointer) magnetic();
   });
+  stopWatchdog = revealWatchdog();
   // Recalcula posições depois que as fontes carregam (alturas mudam).
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 });
@@ -127,8 +132,9 @@ function heroIntro() {
   const split = SplitText.create(name, { type: 'chars', mask: 'chars' });
   splits.push(split);
   gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from(split.chars, { yPercent: 110, duration: 1.1, stagger: 0.035 })
-    .from('.hero .eyebrow, .hero__lede, .avail, .hero__cta', { y: 24, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.25);
+    .fromTo(split.chars, { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.035 })
+    .fromTo('.hero .eyebrow, .hero__lede, .avail, .hero__cta', { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, stagger: 0.08, clearProps: 'opacity,transform' }, 0.25);
 }
 
 /* ---------- 2. Títulos de seção ---------- */
@@ -136,27 +142,58 @@ function sectionTitles() {
   document.querySelectorAll<HTMLElement>('.sec__head [data-split]').forEach((el) => {
     const split = SplitText.create(el, { type: 'words', mask: 'words' });
     splits.push(split);
-    gsap.from(split.words, {
-      yPercent: 100, duration: 0.8, ease: 'power4.out', stagger: 0.06,
+    gsap.fromTo(split.words, { yPercent: 100 }, {
+      yPercent: 0, duration: 0.8, ease: 'power4.out', stagger: 0.06,
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
     });
   });
 }
 
-/* ---------- 3. Reveal ---------- */
+/* ---------- 3. Reveal ----------
+   SEMPRE fromTo com o estado final explícito (opacity 1, y 0). Nunca usar
+   gsap.from() aqui: ele lê a opacidade ATUAL do elemento como valor final.
+   Se uma animação CSS estiver rodando nesse instante (ex.: entrada da
+   trajetória), o GSAP grava 0 ou 0,8 como "final" e o conteúdo fica
+   invisível para sempre — bug intermitente que já aconteceu.
+   clearProps devolve o elemento ao CSS ao terminar. */
+const SHOW = { y: 0, opacity: 1, clearProps: 'opacity,transform' };
+const revealTargets = () => [
+  ...document.querySelectorAll<HTMLElement>('[data-reveal]'),
+  ...[...document.querySelectorAll<HTMLElement>('[data-reveal-group]')].flatMap((g) => [...g.children] as HTMLElement[]),
+];
+
 function reveals() {
   gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-    gsap.from(el, {
-      y: 32, opacity: 0, duration: 0.9, ease: 'power3.out',
+    gsap.fromTo(el, { y: 32, opacity: 0 }, {
+      ...SHOW, duration: 0.9, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 90%', once: true },
     });
   });
   gsap.utils.toArray<HTMLElement>('[data-reveal-group]').forEach((group) => {
-    gsap.from(group.children, {
-      y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07,
+    gsap.fromTo(group.children, { y: 28, opacity: 0 }, {
+      ...SHOW, duration: 0.8, ease: 'power3.out', stagger: 0.07,
       scrollTrigger: { trigger: group, start: 'top 88%', once: true },
     });
   });
+}
+
+/* Rede de segurança: conteúdo NUNCA pode ficar escondido. Depois que a
+   rolagem para, todo alvo de reveal que já passou da borda de baixo da tela e
+   continua sem animação ativa e não totalmente visível é mostrado na hora. */
+function revealWatchdog() {
+  const check = () => {
+    const vh = window.innerHeight;
+    revealTargets().forEach((el) => {
+      if (el.hidden || gsap.isTweening(el)) return;
+      if (el.getBoundingClientRect().top > vh * 0.85) return; // gatilho ainda não alcançado
+      if (parseFloat(getComputedStyle(el).opacity) < 0.999 || el.style.opacity) {
+        gsap.set(el, { clearProps: 'opacity,transform' });
+      }
+    });
+  };
+  ScrollTrigger.addEventListener('scrollEnd', check);
+  const t = window.setTimeout(check, 2500);
+  return () => { ScrollTrigger.removeEventListener('scrollEnd', check); window.clearTimeout(t); };
 }
 
 /* ---------- 4a. Sparklines se desenham ---------- */

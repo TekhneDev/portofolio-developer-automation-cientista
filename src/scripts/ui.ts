@@ -177,6 +177,7 @@ function setupFilter(signal: AbortSignal) {
     msg.textContent = '';
     b.setAttribute('aria-pressed', String(!on));
     const active = $$('.filter [aria-pressed="true"]').map((x) => x.dataset.type);
+    $('.timeline')?.setAttribute('data-filtered', '');
     $$('.timeline .tl').forEach((li) => (li.hidden = !active.includes(li.dataset.type)));
     emit(EVT.layout);
     blip(780);

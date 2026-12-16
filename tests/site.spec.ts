@@ -191,3 +191,64 @@ test('depoimentos: faixa horizontal com destaques e navegação pelo "Em destaqu
   });
   expect(visible).toBe(true);
 });
+
+/* -------------------------------------------------------------------------
+   Reveals: conteúdo animado na entrada NUNCA pode ficar invisível.
+   Bug real (dez/2026): a descrição da trajetória às vezes não aparecia.
+   gsap.from() lia a opacidade no meio de uma animação CSS e guardava 0 como
+   valor final. Repete os jeitos de chegar à seção que disparavam o bug.
+   ------------------------------------------------------------------------- */
+const hiddenReveals = (page: Page) => page.evaluate(() => {
+  const vh = window.innerHeight;
+  const els = [
+    ...document.querySelectorAll<HTMLElement>('[data-reveal]'),
+    ...[...document.querySelectorAll<HTMLElement>('[data-reveal-group]')].flatMap((g) => [...g.children] as HTMLElement[]),
+  ];
+  return els
+    .filter((el) => el.offsetParent !== null)
+    .map((el) => ({ el: el.className, top: Math.round(el.getBoundingClientRect().top), op: getComputedStyle(el).opacity }))
+    .filter((x) => x.top < vh * 0.8 && x.top > -200 && parseFloat(x.op) < 0.99);
+});
+
+for (const how of ['salto imediato', 'link âncora', 'recarregar mais abaixo']) {
+  test(`trajetória: descrições aparecem (${how})`, async ({ page }) => {
+    await page.goto('./');
+    if (how === 'link âncora') {
+      await page.waitForTimeout(1200);
+      await page.evaluate(() => document.querySelector<HTMLElement>('a[href$="#trajetoria"]')?.click());
+    } else if (how === 'recarregar mais abaixo') {
+      await page.evaluate(() => document.querySelector('#contato')?.scrollIntoView());
+      await page.waitForTimeout(800);
+      await page.reload();
+      await page.evaluate(() => document.querySelector('#trajetoria')?.scrollIntoView());
+    } else {
+      await page.evaluate(() => document.querySelector('#trajetoria')?.scrollIntoView());
+    }
+    await page.waitForTimeout(3500);
+    const first = page.locator('.timeline .tl').first();
+    await expect(first.locator('.tl__body p')).toBeVisible();
+    expect(await first.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    expect(await hiddenReveals(page)).toEqual([]);
+  });
+}
+
+test('reveals: nenhuma seção fica invisível ao percorrer a página inteira', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('./');
+  const ids = await page.evaluate(() => [...document.querySelectorAll('main section[id]')].map((s) => s.id));
+  for (const id of ids) {
+    await page.evaluate((i) => document.getElementById(i)?.scrollIntoView(), id);
+    await page.waitForTimeout(2200);
+    expect(await hiddenReveals(page), `seção #${id}`).toEqual([]);
+  }
+});
+
+test('código: animações de entrada usam fromTo (nunca gsap.from)', async ({}, info) => {
+  test.skip(info.project.name !== 'notebook-1366', 'checagem de código: roda uma vez só');
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const dir = new URL('../src/scripts/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.ts'))) {
+    const code = readFileSync(new URL(f, dir), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+    expect(code, `${f}: use fromTo com valor final explícito`).not.toMatch(/(gsap|\))\s*\.from\(/);
+  }
+});

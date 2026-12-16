@@ -10,7 +10,11 @@ const BASE = '/portofolio-developer-automation-cientista/';
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 45_000,
+  // A home é pesada (cena 3D renderizada por software no teste). Com vários
+  // navegadores em paralelo, testes levavam 25–36 s e estouravam os limites
+  // antigos (45 s / 5 s) por falta de CPU, não por bug: folga maior aqui.
+  timeout: 90_000,
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   reporter: [['list']],
   use: {
