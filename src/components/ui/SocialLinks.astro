@@ -4,7 +4,7 @@
    -------------------------------------------------------------------------
    Duas formas, mesmos dados (profile.socials):
    - variant="side":    pílulas compactas na sidebar (e no menu do celular).
-   - variant="contact": cartões na seção Contato (logo, nome, @ e seta),
+   - variant="contact": cartões na seção Contato (logo, nome e seta; sem @ nem número à mostra),
      com o WhatsApp como 4º cartão (na sidebar não cabe sem estourar a altura
      em notebooks baixos, ex.: 1180×720).
    Cada link tem um LED que pisca de leve, em sequência (um por vez), para
@@ -15,11 +15,10 @@ import { profile } from '../../data/site';
 interface Props { variant?: 'side' | 'contact' }
 const { variant = 'side' } = Astro.props;
 
-// WhatsApp: número de profile.whatsapp (DDI+DDD+número) → "+55 61 99955-6870".
+// WhatsApp: link wa.me a partir de profile.whatsapp (DDI+DDD+número).
 const w = profile.whatsapp;
 const whatsapp = w && {
   id: 'whatsapp', label: 'WhatsApp',
-  handle: `+${w.slice(0, 2)} ${w.slice(2, 4)} ${w.slice(4, -4)}-${w.slice(-4)}`,
   href: `https://wa.me/${w}?text=${encodeURIComponent(profile.whatsappMsg)}`,
 };
 const items = variant === 'contact' && whatsapp ? [...profile.socials, whatsapp] : profile.socials;
@@ -43,7 +42,7 @@ const icons: Record<string, string> = {
           data-brand={s.id}
           href={s.href}
           {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-          aria-label={`${s.label}: ${s.handle}${external ? ' (abre em nova aba)' : ''}`}
+          aria-label={`${s.label}${external ? ' (abre em nova aba)' : ''}`}
           {...(variant === 'contact' ? { 'data-magnetic': '' } : {})}
         >
           <span class="soc__ico" aria-hidden="true">
@@ -56,7 +55,6 @@ const icons: Record<string, string> = {
           </span>
           <span class="soc__txt">
             <span class="soc__name">{s.label}</span>
-            {variant === 'contact' && <span class="soc__handle">{s.handle}</span>}
           </span>
           {variant === 'contact' && <span class="soc__go" aria-hidden="true">↗</span>}
         </a>
