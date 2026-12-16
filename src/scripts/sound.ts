@@ -218,6 +218,7 @@ export const sound = {
   setOn(on: boolean) {
     S.on = on;
     store.set('cb-sound', on ? 'on' : 'off');
+    if (on) startScrollLoop();
     if (on) {
       if (!wake()) return;
       launch(S.ctx!, S.master!, S.noise!);
@@ -259,17 +260,26 @@ function drive(x: number) {
   S.engine.set(x);
 }
 
-/* Toque (sem cursor-foguete): o motor segue a velocidade da rolagem, mais baixo. */
-let lastY = window.scrollY, lastT = performance.now(), scrollThrust = 0;
+/* Toque (sem cursor-foguete): o motor segue a velocidade da rolagem, mais baixo.
+   O loop só roda com o som ligado: desligado, não custa nada por quadro.
+   A posição vem do evento de scroll (já calculada), sem forçar layout no rAF. */
+let curY = window.scrollY, lastY = curY, lastT = performance.now(), scrollThrust = 0, loopId = 0;
+window.addEventListener('scroll', () => { curY = window.scrollY; }, { passive: true });
 function scrollLoop(t: number) {
+  if (!S.on) { loopId = 0; scrollThrust = 0; return; }
   const dt = Math.max(1, t - lastT);
-  const v = Math.abs(window.scrollY - lastY) / dt;     // px/ms
-  lastY = window.scrollY; lastT = t;
+  const v = Math.abs(curY - lastY) / dt;               // px/ms
+  lastY = curY; lastT = t;
   scrollThrust += (Math.min(v / 3, 1) * 0.55 - scrollThrust) * 0.15;
   if (performance.now() - S.lastCursorAt > 400) drive(scrollThrust);
-  requestAnimationFrame(scrollLoop);
+  loopId = requestAnimationFrame(scrollLoop);
 }
-requestAnimationFrame(scrollLoop);
+function startScrollLoop() {
+  if (loopId || !S.on) return;
+  lastY = curY; lastT = performance.now();
+  loopId = requestAnimationFrame(scrollLoop);
+}
+startScrollLoop();
 
 /* Som ficou ligado da visita anterior: acorda no primeiro gesto (sem decolagem). */
 const firstGesture = () => { if (S.on) wake(); };

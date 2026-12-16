@@ -92,11 +92,17 @@ test('abre a página de um projeto e volta', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('links de contato: logos na sidebar (numa linha) e cartões no Contato', async ({ page }) => {
+test('links de contato: logos na sidebar (numa linha) e cartões no Contato com WhatsApp', async ({ page }) => {
   await page.goto('./');
   const hrefs = await page.locator('#contato .soc__link').evaluateAll((els) => els.map((a) => a.getAttribute('href')));
-  expect(hrefs).toEqual(['https://github.com/TekhneDev', 'https://www.linkedin.com/in/carlamabraga/', 'mailto:tekhnedev@outlook.com']);
-  await expect(page.locator('#contato .soc__ico svg')).toHaveCount(3);
+  expect(hrefs.slice(0, 3)).toEqual(['https://github.com/TekhneDev', 'https://www.linkedin.com/in/carlamabraga/', 'mailto:tekhnedev@outlook.com']);
+  expect(hrefs[3], 'WhatsApp com mensagem pronta').toMatch(/^https:\/\/wa\.me\/5561999556870\?text=Ol%C3%A1/);
+  await expect(page.locator('#contato .soc__ico svg')).toHaveCount(4);
+  await expect(page.locator('.soc--side .soc__link')).toHaveCount(3);
+  // Nenhum cartão do Contato corta o texto (nome e @ cabem inteiros).
+  const cut = await page.locator('#contato .soc__name, #contato .soc__handle').evaluateAll((els) =>
+    els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+  expect(cut).toEqual([]);
   // Desktop: as 3 pílulas da sidebar ficam na mesma linha (não empurram a coluna para baixo).
   if ((page.viewportSize()?.width ?? 0) >= 1100) {
     const tops = await page.locator('.soc--side .soc__link').evaluateAll((els) => els.map((a) => Math.round(a.getBoundingClientRect().top)));

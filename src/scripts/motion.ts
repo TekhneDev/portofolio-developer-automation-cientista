@@ -224,10 +224,17 @@ function magnetic() {
   gsap.utils.toArray<HTMLElement>('[data-magnetic]').forEach((el) => {
     const x = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'elastic.out(1, 0.4)' });
     const y = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'elastic.out(1, 0.4)' });
-    el.addEventListener('pointermove', (e) => {
+    // Mede o centro ao entrar (sem o deslocamento atual), não a cada movimento:
+    // evita layout forçado enquanto o GSAP move o próprio elemento.
+    let cx = 0, cy = 0;
+    el.addEventListener('pointerenter', () => {
       const r = el.getBoundingClientRect();
-      x((e.clientX - (r.left + r.width / 2)) * 0.25);
-      y((e.clientY - (r.top + r.height / 2)) * 0.35);
+      cx = r.left + r.width / 2 - (Number(gsap.getProperty(el, 'x')) || 0);
+      cy = r.top + r.height / 2 - (Number(gsap.getProperty(el, 'y')) || 0);
+    });
+    el.addEventListener('pointermove', (e) => {
+      x((e.clientX - cx) * 0.25);
+      y((e.clientY - cy) * 0.35);
     });
     el.addEventListener('pointerleave', () => { x(0); y(0); });
   });

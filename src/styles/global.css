@@ -7,7 +7,7 @@
    ÍNDICE
    1. Tokens (cores, tipos, espaços) — tema escuro padrão + tema claro
    2. Base e acessibilidade (foco, skip link, toque)
-   3. Fundo (cena 3D + spotlight)
+   3. Fundo (cena 3D)
    4. Shell desktop (sidebar fixa) e navegação
    5. Componentes: seções, tags, botões
    6. Seções 01–06 (hero, projetos, lab, trajetória, contratação, contato)
@@ -211,12 +211,6 @@ kbd {
 .scene__grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 2s var(--ease); }
 .is-ready .scene__canvas, .is-ready .scene__grain { opacity: 1; }
 
-.spot {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px),
-    color-mix(in oklab, var(--roxo) 13%, transparent), transparent 70%);
-}
-@media (hover: none) { .spot { display: none; } }
 
 /* ---------- Shell: desktop (≥1100) ---------- */
 .shell {
@@ -290,6 +284,8 @@ kbd {
 .soc__link[data-brand="github"]   { --brand: #F0F6FC; }
 .soc__link[data-brand="linkedin"] { --brand: #0A66C2; }
 .soc__link[data-brand="email"]    { --brand: #0078D4; }
+.soc__link[data-brand="whatsapp"] { --brand: #25D366; }
+:root[data-theme="light"] .soc__link[data-brand="whatsapp"] { --brand: #128C4A; }
 :root[data-theme="light"] .soc__link[data-brand="github"] { --brand: #181717; }
 
 .soc { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -329,8 +325,8 @@ kbd {
 .soc__name { font: 500 var(--s-1) var(--f-mono); letter-spacing: 0.02em; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .soc__led { animation: soc-led 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
-  .soc__ico::after { animation: soc-halo 3.6s ease-out infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
+  .soc__led { animation: soc-led 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.9s); }
+  .soc__ico::after { animation: soc-halo 3.6s ease-out infinite; animation-delay: calc(var(--i, 0) * 0.9s); }
 }
 @keyframes soc-led {
   0%, 40%, 100% { opacity: 0.35; transform: scale(0.85); }
@@ -356,24 +352,29 @@ kbd {
 .soc--side .soc__ico svg { width: 16px; height: 16px; }
 .soc--side .soc__name { font-size: 0.75rem; letter-spacing: 0; }
 
-/* Contato: cartões com logo, nome, @ e seta. 3 colunas se a coluna de texto couber. */
+/* Contato: cartões com logo, nome, @ e seta. */
 .contact__kicker { margin-top: 32px; font: 500 var(--s-1) var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .soc--contact { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
 .soc--contact li { container-type: inline-size; min-width: 0; }
-/* Coluna de texto larga: 3 cartões verticais (logo e seta em cima, nome e @ embaixo). */
-@container contato-txt (min-width: 520px) {
-  .soc--contact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* 4 cartões. Coluna de texto < 420 px: lista (cartão horizontal, largura toda).
+   ≥ 420 px: 2×2; ≥ 760 px: 4 lado a lado. Com mais de uma coluna o cartão é
+   sempre vertical (logo e seta em cima, nome e @ embaixo): o @ ganha a largura
+   inteira do cartão e o e-mail cabe sem cortar (cartões de até ~230 px). */
+@container contato-txt (min-width: 420px) {
+  .soc--contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .soc--contact .soc__link { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "ico go" "txt txt"; row-gap: 14px; height: 100%; padding: 12px; }
   .soc--contact .soc__ico { grid-area: ico; }
   .soc--contact .soc__go { grid-area: go; align-self: start; justify-self: end; }
   .soc--contact .soc__txt { grid-area: txt; }
 }
 .soc--contact .soc__link { min-height: 64px; padding: 10px 14px 10px 10px; gap: 12px; }
+@container contato-txt (min-width: 420px) { .soc--contact .soc__link { padding: 12px; } }
+@container contato-txt (min-width: 760px) { .soc--contact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .soc--contact .soc__ico { width: 44px; height: 44px; }
 .soc--contact .soc__ico svg { width: 24px; height: 24px; }
 .soc--contact .soc__name { font: 800 var(--s1)/1.1 var(--f-display); font-stretch: 108%; letter-spacing: 0; }
 .soc--contact .soc__handle {
-  font: 400 clamp(0.68rem, 6.4cqi, 0.84rem) var(--f-mono); color: var(--muted);
+  font: 400 clamp(0.66rem, 5.2cqi, 0.78rem) var(--f-mono); color: var(--muted);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .soc__go { margin-left: auto; color: var(--brand); font-size: var(--s1); transition: transform 0.35s var(--spring); }
@@ -939,13 +940,23 @@ a.lab__item:active, button.lab__item:active { border-color: var(--rosa); }
 }
 :root[data-theme="light"] .hs { --hl-a: var(--roxo); --hl-b: var(--rosa); --hl-c: var(--roxo); }
 
-/* Luz de fundo: duas manchas que atravessam a faixa conforme o progresso. */
-.hs::before {
-  content: ""; position: absolute; inset: 4% 0; z-index: -1; pointer-events: none;   /* sem vazar: nada de rolagem lateral */
-  background:
-    radial-gradient(38% 60% at calc(12% + var(--p) * 70%) 45%, color-mix(in oklab, var(--hl-a) 20%, transparent), transparent 70%),
-    radial-gradient(32% 55% at calc(88% - var(--p) * 60%) 65%, color-mix(in oklab, var(--hl-b) 16%, transparent), transparent 70%);
+/* Luz de fundo: duas manchas que atravessam a faixa conforme o progresso.
+   Cada mancha é uma camada própria, pintada (com blur) uma vez só; o progresso
+   só move a camada com transform, que roda no compositor, sem repintar.
+   overflow-x: clip corta o que passa da borda sem criar rolagem lateral. */
+.hs { overflow-x: clip; }
+.hs::before, .hs::after {
+  content: ""; position: absolute; inset: 4% 0; z-index: -1; pointer-events: none;
   filter: blur(28px);
+  will-change: transform;
+}
+.hs::before {
+  background: radial-gradient(38% 60% at 12% 45%, color-mix(in oklab, var(--hl-a) 20%, transparent), transparent 70%);
+  transform: translateX(calc(var(--p, 0) * 70%));
+}
+.hs::after {
+  background: radial-gradient(32% 55% at 88% 65%, color-mix(in oklab, var(--hl-b) 16%, transparent), transparent 70%);
+  transform: translateX(calc(var(--p, 0) * -60%));
 }
 
 .hs__viewport {
@@ -1436,5 +1447,5 @@ mark.hl.is-flash { animation: hl-flash 1.8s var(--ease); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .spot, .cursor { display: none; }
+  .cursor { display: none; }
 }

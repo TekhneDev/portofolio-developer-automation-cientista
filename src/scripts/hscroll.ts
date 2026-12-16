@@ -43,15 +43,24 @@ function setup() {
   const { signal } = ac;
 
   /* ---- progresso e painel ativo (iguais nos dois modos) ---- */
-  let active = -1;
+  // Geometria medida só quando o layout muda (refresh/resize), nunca por quadro:
+  // ler getBoundingClientRect a cada scroll forçava layout logo após o GSAP escrever.
+  // Centro do painel na faixa = offsetLeft + largura/2; a faixa anda -p × dist.
+  let active = -1, centers: number[] = [], half = 0, span = 0;
+  const measure = () => {
+    centers = panels.map((el) => el.offsetLeft + el.offsetWidth / 2);
+    half = vp.clientWidth / 2;
+    span = Math.max(0, track.scrollWidth - vp.clientWidth);
+  };
+  measure();
+  window.addEventListener('resize', measure, { signal });
   const update = (p: number) => {
-    root.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
-    const mid = vp.getBoundingClientRect();
-    const cx = mid.left + mid.width / 2;
+    p = Math.min(1, Math.max(0, p));
+    root.style.setProperty('--p', p.toFixed(4));
+    const cx = half + p * span;
     let best = 0, bestD = Infinity;
-    panels.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      const d = Math.abs(r.left + r.width / 2 - cx);
+    centers.forEach((c, i) => {
+      const d = Math.abs(c - cx);
       if (d < bestD) { bestD = d; best = i; }
     });
     if (best === active) return;
@@ -78,6 +87,9 @@ function setup() {
       const tween = gsap.to(track, {
         x: () => -dist(),
         ease: 'none',
+        // Progresso da animação (não da rolagem): com scrub a faixa anda com
+        // atraso; o painel ativo, a luz e a barra seguem o que está na tela.
+        onUpdate() { update(this.progress()); },
         scrollTrigger: {
           trigger: root,
           pin: true,
@@ -86,16 +98,15 @@ function setup() {
           start: () => `top ${Math.max(0, (window.innerHeight - root.offsetHeight) / 2)}`,
           end: () => `+=${dist()}`,
           invalidateOnRefresh: true,
-          onUpdate: (self) => update(self.progress),
-          onRefresh: (self) => update(self.progress),
+          onRefresh: (self) => { measure(); update(self.animation?.progress() ?? self.progress); },
         },
       });
 
       // "Pop": cada painel ganha escala, nitidez e luz ao chegar ao centro.
       panels.slice(1).forEach((panel) => {
         gsap.fromTo(panel.querySelector('.hs__inner'),
-          { scale: 0.9, opacity: 0.35, filter: 'blur(6px)' },
-          { scale: 1, opacity: 1, filter: 'blur(0px)', ease: 'none',
+          { scale: 0.9, opacity: 0.35 },      // sem filter: blur animado (repintava o painel a cada quadro)
+          { scale: 1, opacity: 1, ease: 'none',
             scrollTrigger: { trigger: panel, containerAnimation: tween, start: 'left 92%', end: 'left 45%', scrub: true } });
       });
 
