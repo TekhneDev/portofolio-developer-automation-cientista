@@ -193,8 +193,13 @@ const store = {
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sem storage */ } },
 };
 
+/* Chave nova (v2) desde que o som passou a vir ligado: a escolha "off" antiga,
+   feita quando o padrão era desligado, não vale mais; todo mundo entra com som. */
+const SOUND_KEY = 'cb-sound-v2';
+try { localStorage.removeItem('cb-sound'); } catch { /* sem storage */ }
+
 const S: SoundState = (window.__cbSound ??= {
-  on: store.get('cb-sound') !== 'off',
+  on: store.get(SOUND_KEY) !== 'off',
   cursorThrust: 0, lastCursorAt: 0, idleSince: 0, lastIgnition: 0, launchUntil: 0,
 });
 
@@ -218,7 +223,7 @@ export const sound = {
   /** Liga/desliga (chamar dentro do clique). Ligar toca a decolagem. */
   setOn(on: boolean) {
     S.on = on;
-    store.set('cb-sound', on ? 'on' : 'off');
+    store.set(SOUND_KEY, on ? 'on' : 'off');
     if (on) startScrollLoop();
     if (on) {
       if (!wake()) return;
