@@ -145,9 +145,9 @@ test('depoimentos: faixa horizontal com destaques e navegação pelo "Em destaqu
   await page.goto('./');
   const hs = page.locator('[data-hs]');
   // 1 abertura + 1 painel por parágrafo + 1 painel final; destaques viram <mark>.
-  await expect(hs.locator('[data-hs-panel]')).toHaveCount(6);
-  await expect(hs.locator('mark.hl')).toHaveCount(12);
-  await expect(hs.locator('.hs__chip')).toHaveCount(12);
+  await expect(hs.locator('[data-hs-panel]')).toHaveCount(10);
+  await expect(hs.locator('mark.hl')).toHaveCount(15);
+  await expect(hs.locator('.hs__chip')).toHaveCount(15);
 
   // A faixa não cria rolagem lateral na página.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
